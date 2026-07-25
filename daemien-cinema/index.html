@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Dæmien — Dossier</title>
+<meta name="description" content="Dossier artistique cinématique de Dæmien : lo-fi ambient éthéré, Montréal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@200;300;400;500&family=JetBrains+Mono:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#04070C;
+  --deep:#070C16;
+  --frost:#D3DEEE;
+  --frost-2:#8A9BB8;
+  --muted:#4A5872;
+  --line:rgba(150,175,210,.22);
+  --line-soft:rgba(150,175,210,.11);
+  --ember:#D8A06A;
+  --glow:#8FB2DE;
+  --ui:"Archivo","Helvetica Neue",sans-serif;
+  --mono:"JetBrains Mono",monospace;
+  --pulse:1.263s;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:var(--void);color:var(--frost);
+  font-family:var(--ui);font-weight:300;
+  overflow:hidden;-webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit}
+
+/* ══ stage ══════════════════════════════════════════════════ */
+.stage{position:relative;height:100%;width:100%;overflow:hidden}
+
+.chapter{
+  position:absolute;inset:0;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity 1.15s ease,visibility 1.15s;
+}
+.chapter.on{opacity:1;visibility:visible;pointer-events:auto}
+
+/* ── the generated scene ── */
+.scene{position:absolute;inset:0;overflow:hidden;background:var(--deep)}
+.scene svg{
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block;
+  transform:scale(1.1);
+  transition:transform 9s cubic-bezier(.22,.5,.3,1);
+}
+.chapter.on .scene svg{transform:scale(1)}
+/* slow continuous drift once settled */
+.chapter.on .scene{animation:kb 46s ease-in-out infinite alternate}
+@keyframes kb{
+  from{transform:translate3d(0,0,0) scale(1)}
+  to{transform:translate3d(-2.2%,-1.4%,0) scale(1.09)}
+}
+
+/* fog banks over the scene */
+.fog{position:absolute;inset:-20%;pointer-events:none}
+.fog i{
+  position:absolute;display:block;border-radius:50%;
+  filter:blur(70px);opacity:.55;
+}
+.fog .f1{
+  left:-10%;bottom:-6%;width:90%;height:46%;
+  background:radial-gradient(ellipse,rgba(126,152,196,.30),transparent 70%);
+  animation:fog1 68s ease-in-out infinite alternate;
+}
+.fog .f2{
+  right:-14%;bottom:2%;width:80%;height:38%;
+  background:radial-gradient(ellipse,rgba(96,124,172,.24),transparent 72%);
+  animation:fog2 92s ease-in-out infinite alternate;
+}
+@keyframes fog1{from{transform:translate3d(0,0,0)}to{transform:translate3d(9%,-3%,0)}}
+@keyframes fog2{from{transform:translate3d(0,0,0)}to{transform:translate3d(-11%,2%,0)}}
+
+/* cinematic grade */
+.grade{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(4,7,12,.86) 0%,rgba(4,7,12,.12) 26%,rgba(4,7,12,.16) 62%,rgba(4,7,12,.92) 100%),
+    linear-gradient(90deg,rgba(4,7,12,.80) 0%,rgba(4,7,12,.10) 46%,transparent 78%);
+}
+.grain{
+  position:fixed;inset:-50%;z-index:40;pointer-events:none;opacity:.16;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:gr 6s steps(4) infinite;
+}
+@keyframes gr{
+  0%,100%{transform:translate(0,0)}25%{transform:translate(-2%,1%)}
+  50%{transform:translate(1%,-2%)}75%{transform:translate(-1%,2%)}
+}
+
+/* ══ content overlay ════════════════════════════════════════ */
+.plate{
+  position:absolute;z-index:12;
+  left:clamp(22px,5.2vw,86px);
+  top:50%;transform:translateY(-50%);
+  width:min(560px,54vw);
+  max-height:82vh;overflow-y:auto;overflow-x:hidden;
+}
+.rv{opacity:0;transform:translateY(20px);filter:blur(7px)}
+.chapter.on .rv{
+  animation:rise 1.3s cubic-bezier(.16,.84,.26,1) forwards;
+  animation-delay:var(--d,0s);
+}
+@keyframes rise{to{opacity:1;transform:none;filter:blur(0)}}
+
+.tag{
+  font-family:var(--mono);font-weight:300;
+  font-size:clamp(.56rem,.85vw,.66rem);
+  letter-spacing:.34em;text-transform:uppercase;
+  color:var(--glow);margin:0 0 clamp(14px,2.2vh,24px);
+}
+.ttl{
+  font-family:var(--ui);font-weight:200;
+  font-size:clamp(2.1rem,5.6vw,4.6rem);
+  line-height:1.02;letter-spacing:.10em;
+  text-transform:uppercase;margin:0;color:#F0F5FC;
+  text-shadow:0 2px 40px rgba(4,7,12,.75);
+}
+.ttl .thin{opacity:.5}
+.sub{
+  font-family:var(--mono);font-weight:200;
+  font-size:clamp(.6rem,1vw,.74rem);
+  letter-spacing:.28em;text-transform:uppercase;
+  color:var(--frost-2);margin:clamp(14px,2.2vh,22px) 0 0;
+}
+.hr{
+  width:46px;height:1px;background:var(--line);
+  margin:clamp(18px,2.6vh,28px) 0;
+}
+.txt{
+  font-size:clamp(.86rem,1.15vw,.98rem);
+  line-height:1.62;color:var(--frost-2);margin:0 0 .85em;
+  max-width:46ch;
+}
+.txt:last-child{margin-bottom:0}
+.txt b{color:var(--frost);font-weight:400}
+
+/* small technical spec list */
+.spec{list-style:none;margin:clamp(16px,2.4vh,26px) 0 0;padding:0}
+.spec li{
+  font-family:var(--mono);font-weight:200;
+  font-size:clamp(.56rem,.86vw,.67rem);
+  letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);padding:4px 0;
+  display:flex;gap:12px;
+}
+.spec li::before{content:"—";color:var(--line);flex-shrink:0}
+.spec b{color:var(--frost-2);font-weight:300}
+
+/* ── reference index ── */
+.idx{list-style:none;margin:0;padding:0}
+.idx li{
+  display:flex;justify-content:space-between;gap:18px;align-items:baseline;
+  padding:clamp(6px,1.05vh,11px) 0;border-bottom:1px solid var(--line-soft);
+  transition:padding-left .5s cubic-bezier(.16,.84,.26,1),border-color .5s;
+}
+.idx li:hover{padding-left:11px;border-bottom-color:var(--line)}
+.idx .a{
+  font-family:var(--ui);font-weight:300;
+  font-size:clamp(.86rem,1.35vw,1.06rem);
+  letter-spacing:.13em;text-transform:uppercase;color:var(--frost);
+}
+.idx .a i{
+  display:block;font-style:normal;font-family:var(--mono);font-weight:200;
+  font-size:.68em;letter-spacing:.14em;color:var(--muted);margin-top:4px;
+}
+.idx .b{
+  font-family:var(--mono);font-weight:200;font-size:.6rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  text-align:right;flex-shrink:0;
+}
+
+/* ── meters ── */
+.mtr{margin:0}
+.mtr .row{margin-bottom:clamp(9px,1.5vh,15px)}
+.mtr .row:last-child{margin-bottom:0}
+.mtr .hd{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:12px;margin-bottom:6px;
+}
+.mtr .k{
+  font-family:var(--mono);font-weight:200;font-size:clamp(.56rem,.86vw,.66rem);
+  letter-spacing:.2em;text-transform:uppercase;color:var(--frost-2);
+}
+.mtr .v{font-family:var(--mono);font-weight:300;font-size:clamp(.6rem,.9vw,.7rem);color:var(--frost)}
+.mtr .tr{height:2px;background:rgba(150,175,210,.14);position:relative}
+.mtr .tr i{
+  position:absolute;left:0;top:0;height:100%;width:0;display:block;
+  background:var(--glow);
+  transition:width 1.6s cubic-bezier(.16,.84,.26,1);
+}
+.mtr .warm .tr i{background:var(--ember)}
+.chapter.on .mtr .tr i{width:var(--w)}
+
+/* ── chords ── */
+.chords{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:clamp(14px,2vh,22px)}
+.chords span{
+  font-family:var(--mono);font-weight:200;font-size:clamp(.66rem,1vw,.8rem);
+  letter-spacing:.1em;color:var(--frost);
+  border:1px solid var(--line-soft);padding:6px 11px;
+  transition:border-color .45s,color .45s;
+}
+.chords span:hover{border-color:var(--glow);color:#F0F5FC}
+.chords em{color:var(--muted);font-style:normal;font-size:.7rem}
+
+/* ── layer readout (ch 06) ── */
+.stack{list-style:none;margin:0;padding:0}
+.stack li{
+  display:grid;grid-template-columns:auto 1fr auto;gap:clamp(10px,1.8vw,20px);
+  align-items:baseline;padding:clamp(5px,1vh,10px) 0;
+  border-bottom:1px solid var(--line-soft);
+  transition:padding-left .5s,border-color .5s;
+}
+.stack li:hover{padding-left:10px;border-bottom-color:var(--line)}
+.stack .n{font-family:var(--mono);font-weight:200;font-size:.6rem;color:var(--glow);letter-spacing:.1em}
+.stack .l{
+  font-family:var(--ui);font-weight:300;font-size:clamp(.8rem,1.2vw,.95rem);
+  letter-spacing:.11em;text-transform:uppercase;color:var(--frost);
+}
+.stack .l i{
+  display:block;font-style:normal;font-family:var(--mono);font-weight:200;
+  font-size:.66em;letter-spacing:.1em;color:var(--muted);margin-top:3px;text-transform:none;
+}
+.stack .d{font-family:var(--mono);font-weight:200;font-size:.56rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;text-align:right}
+
+/* ── tools ── */
+.kit{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(16px,2.4vw,30px)}
+.kit li{padding:clamp(6px,1.05vh,11px) 0;border-bottom:1px solid var(--line-soft)}
+.kit .t{
+  font-family:var(--ui);font-weight:300;font-size:clamp(.78rem,1.15vw,.92rem);
+  letter-spacing:.11em;text-transform:uppercase;color:var(--frost);
+}
+.kit .s{
+  font-family:var(--mono);font-weight:200;font-size:.55rem;letter-spacing:.16em;
+  text-transform:uppercase;margin-top:5px;display:block;
+}
+.kit .have{color:var(--glow)}.kit .soon{color:var(--muted)}.kit .dream{color:var(--ember)}
+
+/* ══ HUD ════════════════════════════════════════════════════ */
+.hud{position:absolute;inset:0;z-index:14;pointer-events:none}
+.hud *{pointer-events:none}
+
+/* corner brackets */
+.br{position:absolute;width:16px;height:16px;border:1px solid var(--line-soft)}
+.br.tl{top:clamp(16px,2.4vw,30px);left:clamp(16px,2.4vw,30px);border-right:0;border-bottom:0}
+.br.tr{top:clamp(16px,2.4vw,30px);right:clamp(16px,2.4vw,30px);border-left:0;border-bottom:0}
+.br.bl{bottom:clamp(60px,7vh,84px);left:clamp(16px,2.4vw,30px);border-right:0;border-top:0}
+.br.brr{bottom:clamp(60px,7vh,84px);right:clamp(16px,2.4vw,30px);border-left:0;border-top:0}
+
+/* crosshair + fig label, right side */
+.reticle{
+  position:absolute;right:clamp(46px,9vw,150px);top:34%;
+  width:54px;height:54px;opacity:.7;
+}
+.reticle::before,.reticle::after{
+  content:"";position:absolute;background:var(--line);
+}
+.reticle::before{left:50%;top:0;width:1px;height:100%;transform:translateX(-.5px)}
+.reticle::after{top:50%;left:0;height:1px;width:100%;transform:translateY(-.5px)}
+/* label sits to the LEFT so it can never run past the viewport edge */
+.reticle span{
+  position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%);
+  font-family:var(--mono);font-weight:200;font-size:.55rem;
+  letter-spacing:.2em;color:var(--frost-2);white-space:nowrap;text-align:right;
+  text-shadow:0 1px 10px rgba(4,7,12,.95),0 0 24px rgba(4,7,12,.8);
+}
+.chapter.on .reticle{animation:ret 1.4s .9s cubic-bezier(.16,.84,.26,1) backwards}
+@keyframes ret{from{opacity:0;transform:scale(.6)}to{opacity:.7;transform:none}}
+
+/* fig annotation, upper right */
+.fig{
+  position:absolute;right:clamp(20px,3.2vw,42px);top:clamp(44px,7vh,74px);
+  text-align:right;font-family:var(--mono);font-weight:200;
+  font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--frost-2);line-height:2;
+  text-shadow:0 1px 10px rgba(4,7,12,.95),0 0 24px rgba(4,7,12,.8);
+}
+.fig b{color:var(--frost);font-weight:300;display:block}
+
+/* ══ chrome ═════════════════════════════════════════════════ */
+.bar{
+  position:absolute;z-index:20;left:0;right:0;
+  bottom:0;padding:0 clamp(18px,3.2vw,42px) clamp(16px,2.4vh,26px);
+  padding-bottom:max(clamp(16px,2.4vh,26px),env(safe-area-inset-bottom));
+}
+.scrub{display:flex;gap:5px;margin-bottom:13px}
+.scrub button{
+  flex:1;height:20px;padding:0;border:0;background:transparent;cursor:pointer;
+  position:relative;
+}
+.scrub button::after{
+  content:"";position:absolute;left:0;right:0;top:9px;height:1px;
+  background:var(--line-soft);transition:background-color .55s,height .55s,top .55s;
+}
+.scrub button:hover::after{background:var(--line)}
+.scrub button.on::after{background:var(--glow);height:2px;top:8px}
+.scrub button.seen::after{background:rgba(143,178,222,.42)}
+
+.bar-row{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.meta{
+  font-family:var(--mono);font-weight:200;font-size:.58rem;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+  display:flex;gap:9px;align-items:center;
+}
+.meta b{color:var(--frost);font-weight:300}
+.acts{display:flex;gap:7px;align-items:center}
+.acts button{
+  border:1px solid var(--line-soft);background:transparent;color:var(--frost-2);
+  cursor:pointer;height:29px;padding:0 12px;
+  font-family:var(--mono);font-weight:200;font-size:.56rem;
+  letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;
+  transition:border-color .4s,color .4s,background-color .4s;
+}
+.acts button:hover:not(:disabled){border-color:var(--glow);color:#F0F5FC;background:rgba(143,178,222,.07)}
+.acts button:disabled{opacity:.25;cursor:default}
+.acts .ar{width:32px;padding:0;font-size:.72rem}
+
+.hint{
+  position:absolute;z-index:20;left:50%;transform:translateX(-50%);
+  bottom:clamp(74px,9.5vh,104px);
+  font-family:var(--mono);font-weight:200;font-size:.55rem;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--muted);
+  transition:opacity 1.2s;pointer-events:none;
+}
+.hint.off{opacity:0}
+
+/* pulse dot — 95 BPM half-time */
+.beat{
+  width:5px;height:5px;border-radius:50%;background:var(--ember);
+  animation:beat var(--pulse) cubic-bezier(.4,0,.6,1) infinite;flex-shrink:0;
+}
+@keyframes beat{
+  0%,100%{transform:scale(1);opacity:.4}
+  22%{transform:scale(1.6);opacity:1}
+}
+
+/* ══ responsive ═════════════════════════════════════════════ */
+@media (max-width:900px){
+  .plate{
+    width:auto;right:clamp(22px,5.2vw,86px);
+    max-height:70vh;
+  }
+  .reticle{display:none}
+  .kit{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .plate{top:auto;bottom:clamp(96px,15vh,140px);transform:none;max-height:62vh}
+  .grade{background:linear-gradient(180deg,rgba(4,7,12,.72) 0%,rgba(4,7,12,.12) 22%,rgba(4,7,12,.55) 55%,rgba(4,7,12,.96) 100%)}
+  .fig{display:none}
+  .br{display:none}
+  /* hiding just the label would leave an empty box */
+  #fs{display:none}
+}
+@media (max-height:620px){
+  .plate{max-height:66vh}
+  .hint{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .chapter.on .scene,.fog i,.grain,.beat{animation:none!important}
+  .scene svg{transform:none;transition:none}
+  .rv{opacity:1;transform:none;filter:none}
+  .chapter.on .rv,.chapter.on .reticle{animation:none}
+  .mtr .tr i{transition:none;width:var(--w)}
+  *{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+
+  <!-- ─ 01 ─────────────────────────────────────────────── -->
+  <section class="chapter" data-seed="17" data-mood="night" aria-label="Dæmien">
+    <div class="scene"><div class="fog"><i class="f1"></i><i class="f2"></i></div></div>
+    <div class="grade"></div>
+    <div class="hud">
+      <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br brr"></i>
+      <div class="fig"><b>FIG. 01</b>Vallée · nord</div>
+      <div class="reticle"><span>45°30′N 73°34′O</span></div>
+    </div>
+    <div class="plate">
+      <p class="tag rv">Chapitre 01 — Identité</p>
+      <h1 class="ttl rv" style="--d:.14s">Dæmien</h1>
+      <p class="sub rv" style="--d:.34s">Lo-fi ambient éthéré — Montréal</p>
+      <div class="hr rv" style="--d:.46s"></div>
+      <ul class="spec rv" style="--d:.54s">
+        <li>Tempo <b>95 BPM · half-time ≈ 47</b></li>
+        <li>Tonalité <b>F majeur</b></li>
+        <li>Percussion <b>aucune</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ─ 02 ─────────────────────────────────────────────── -->
+  <section class="chapter" data-seed="43" data-mood="fog" aria-label="Anemoia">
+    <div class="scene"><div class="fog"><i class="f1"></i><i class="f2"></i></div></div>
+    <div class="grade"></div>
+    <div class="hud">
+      <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br brr"></i>
+      <div class="fig"><b>FIG. 02</b>Brume basse</div>
+      <div class="reticle"><span>Délai 3 s</span></div>
+    </div>
+    <div class="plate">
+      <p class="tag rv">Chapitre 02 — Intention</p>
+      <h1 class="ttl rv" style="--d:.14s">Anemoia</h1>
+      <p class="sub rv" style="--d:.34s">La nostalgie d'un lieu jamais visité</p>
+      <div class="hr rv" style="--d:.46s"></div>
+      <p class="txt rv" style="--d:.54s">Ce n'est pas une métaphore. C'est une sensation physique — une chaleur diffuse dans le ventre, qui arrive dans les <b>trois premières secondes</b>.</p>
+      <p class="txt rv" style="--d:.64s">Elle naît d'une combinaison précise : <b>mélancolie et beauté simultanées</b>. Pas l'une puis l'autre. Les deux dans le même accord.</p>
+      <ul class="spec rv" style="--d:.74s">
+        <li>Déclencheur <b>mélancolie + beauté</b></li>
+        <li>Siège <b>ventre · nerf vague</b></li>
+        <li>Image <b>monde flottant, hors du temps</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ─ 03 ─────────────────────────────────────────────── -->
+  <section class="chapter" data-seed="91" data-mood="distant" aria-label="Généalogie">
+    <div class="scene"><div class="fog"><i class="f1"></i><i class="f2"></i></div></div>
+    <div class="grade"></div>
+    <div class="hud">
+      <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br brr"></i>
+      <div class="fig"><b>FIG. 03</b>Crêtes lointaines</div>
+    </div>
+    <div class="plate">
+      <p class="tag rv">Chapitre 03 — Repères</p>
+      <h1 class="ttl rv" style="--d:.14s">Généalogie</h1>
+      <div class="hr rv" style="--d:.32s"></div>
+      <ul class="idx">
+        <li class="rv" style="--d:.4s"><span class="a">Oneheart × Reidenshi<i>Snowfall</i></span><span class="b">Référence centrale</span></li>
+        <li class="rv" style="--d:.48s"><span class="a">C418<i>Sweden · Aria Math</i></span><span class="b">Minecraft</span></li>
+        <li class="rv" style="--d:.56s"><span class="a">Hide<i>Slow</i></span><span class="b">Médiéval</span></li>
+        <li class="rv" style="--d:.64s"><span class="a">Jeremy Soule<i>Secunda · Harvest Dawn</i></span><span class="b">Skyrim</span></li>
+        <li class="rv" style="--d:.72s"><span class="a">The Caretaker<i>Libet's Delay</i></span><span class="b">Hantologie</span></li>
+        <li class="rv" style="--d:.8s"><span class="a">7 Weeks and 3 Days</span><span class="b">Liminal</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ─ 04 ─────────────────────────────────────────────── -->
+  <section class="chapter" data-seed="8" data-mood="night" aria-label="ADN de Snowfall">
+    <div class="scene"><div class="fog"><i class="f1"></i><i class="f2"></i></div></div>
+    <div class="grade"></div>
+    <div class="hud">
+      <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br brr"></i>
+      <div class="fig"><b>FIG. 04</b>Analyse spectrale<br>−27 dB</div>
+      <div class="reticle"><span>F maj · 95 BPM</span></div>
+    </div>
+    <div class="plate">
+      <p class="tag rv">Chapitre 04 — Analyse</p>
+      <h1 class="ttl rv" style="--d:.14s">L'ADN de <span class="thin">Snowfall</span></h1>
+      <div class="hr rv" style="--d:.32s"></div>
+      <p class="txt rv" style="--d:.4s">Une mélodie de <b>trois notes</b> posée sur des accords <b>très riches</b>. La simplicité en haut, la complexité en dessous.</p>
+      <div class="chords rv" style="--d:.5s">
+        <span>Fmaj7</span><em>→</em><span>Gm7</span><em>→</em><span>Dm9</span>
+        <em>&nbsp;·&nbsp;</em><span>F</span><em>→</em><span>A</span><em>→</em><span>B♭</span>
+      </div>
+      <div class="mtr rv" style="--d:.62s;margin-top:clamp(16px,2.4vh,26px)"
+           role="img" aria-label="Attributs de Snowfall sur 100 : énergie 9, joie 8, complexité mélodique 20, acoustique 93, complexité harmonique 86.">
+        <div class="row"><div class="hd"><span class="k">Énergie</span><span class="v">9</span></div><div class="tr"><i style="--w:9%"></i></div></div>
+        <div class="row"><div class="hd"><span class="k">Joie</span><span class="v">8</span></div><div class="tr"><i style="--w:8%"></i></div></div>
+        <div class="row"><div class="hd"><span class="k">Complexité mélodique</span><span class="v">20</span></div><div class="tr"><i style="--w:20%"></i></div></div>
+        <div class="row"><div class="hd"><span class="k">Acoustique</span><span class="v">93</span></div><div class="tr"><i style="--w:93%"></i></div></div>
+        <div class="row warm"><div class="hd"><span class="k">Complexité harmonique</span><span class="v">86</span></div><div class="tr"><i style="--w:86%"></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─ 05 ─────────────────────────────────────────────── -->
+  <section class="chapter" data-seed="64" data-mood="fog" aria-label="Le silence">
+    <div class="scene"><div class="fog"><i class="f1"></i><i class="f2"></i></div></div>
+    <div class="grade"></div>
+    <div class="hud">
+      <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br brr"></i>
+      <div class="fig"><b>FIG. 05</b>Coupe · 8 kHz</div>
+    </div>
+    <div class="plate">
+      <p class="tag rv">Chapitre 05 — Méthode</p>
+      <h1 class="ttl rv" style="--d:.14s">Le silence</h1>
+      <p class="sub rv" style="--d:.34s">Fait la moitié du travail</p>
+      <div class="hr rv" style="--d:.46s"></div>
+      <p class="txt rv" style="--d:.54s">Ce qui rend ce son reconnaissable n'est pas ce qu'on ajoute — c'est ce qu'on retire.</p>
+      <ul class="spec rv" style="--d:.64s">
+        <li>Mélodie <b>3 notes maximum</b></li>
+        <li>Harmonie <b>septièmes et neuvièmes</b></li>
+        <li>Silence <b>≈ 3 s entre les notes</b></li>
+        <li>Filtre <b>tout coupé au-dessus de 8 kHz</b></li>
+        <li>Espace <b>réverbération démesurée</b></li>
+        <li>Texture <b>saturation à bande</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ─ 06 ─────────────────────────────────────────────── -->
+  <section class="chapter" data-seed="120" data-mood="layers" aria-label="Cinq couches">
+    <div class="scene"><div class="fog"><i class="f1"></i><i class="f2"></i></div></div>
+    <div class="grade"></div>
+    <div class="hud">
+      <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br brr"></i>
+      <div class="fig"><b>FIG. 06</b>Coupe en profondeur</div>
+      <div class="reticle"><span>5 plans</span></div>
+    </div>
+    <div class="plate">
+      <p class="tag rv">Chapitre 06 — Architecture</p>
+      <h1 class="ttl rv" style="--d:.14s">Cinq couches</h1>
+      <div class="hr rv" style="--d:.32s"></div>
+      <ul class="stack">
+        <li class="rv" style="--d:.4s"><span class="n">01</span><span class="l">Fondation<i>Nappe chaude désaccordée — Vital</i></span><span class="d">Toujours</span></li>
+        <li class="rv" style="--d:.48s"><span class="n">02</span><span class="l">Mélodie<i>Motif de 3 notes — LABS Soft Piano</i></span><span class="d">Après l'intro</span></li>
+        <li class="rv" style="--d:.56s"><span class="n">03</span><span class="l">Atmosphère<i>Cordes gelées — LABS</i></span><span class="d">Presque nulle</span></li>
+        <li class="rv" style="--d:.64s"><span class="n">04</span><span class="l">Médiéval<i>Harpe ou dulcimer</i></span><span class="d">Très rare</span></li>
+        <li class="rv" style="--d:.72s"><span class="n">05</span><span class="l">Grain<i>Souffle de bande, vinyle</i></span><span class="d">Imperceptible</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ─ 07 ─────────────────────────────────────────────── -->
+  <section class="chapter" data-seed="55" data-mood="night" aria-label="L'atelier">
+    <div class="scene"><div class="fog"><i class="f1"></i><i class="f2"></i></div></div>
+    <div class="grade"></div>
+    <div class="hud">
+      <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br brr"></i>
+      <div class="fig"><b>FIG. 07</b>Chaîne de production</div>
+    </div>
+    <div class="plate">
+      <p class="tag rv">Chapitre 07 — Atelier</p>
+      <h1 class="ttl rv" style="--d:.14s">Les outils</h1>
+      <div class="hr rv" style="--d:.32s"></div>
+      <ul class="kit">
+        <li class="rv" style="--d:.4s"><span class="t">FL Studio</span><span class="s have">En place</span></li>
+        <li class="rv" style="--d:.46s"><span class="t">Vital</span><span class="s have">Gratuit</span></li>
+        <li class="rv" style="--d:.52s"><span class="t">LABS</span><span class="s have">Gratuit</span></li>
+        <li class="rv" style="--d:.58s"><span class="t">Valhalla Supermassive</span><span class="s have">Gratuit</span></li>
+        <li class="rv" style="--d:.64s"><span class="t">OldTapeEcho</span><span class="s soon">À prendre</span></li>
+        <li class="rv" style="--d:.7s"><span class="t">Arturia MELLO-FI</span><span class="s soon">≈ 50 $</span></li>
+        <li class="rv" style="--d:.76s"><span class="t">u-he DIVA</span><span class="s dream">≈ 150 $</span></li>
+        <li class="rv" style="--d:.82s"><span class="t">Soundtoys Crystallizer</span><span class="s dream">Objectif</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ─ 08 ─────────────────────────────────────────────── -->
+  <section class="chapter" data-seed="203" data-mood="dawn" aria-label="DM0001">
+    <div class="scene"><div class="fog"><i class="f1"></i><i class="f2"></i></div></div>
+    <div class="grade"></div>
+    <div class="hud">
+      <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br brr"></i>
+      <div class="fig"><b>FIG. 08</b>Première lumière</div>
+      <div class="reticle"><span>Sortie 01</span></div>
+    </div>
+    <div class="plate">
+      <p class="tag rv">Chapitre 08 — Sortie</p>
+      <h1 class="ttl rv" style="--d:.14s">DM0001</h1>
+      <p class="sub rv" style="--d:.34s">Première sortie · Dæmien · Montréal</p>
+      <div class="hr rv" style="--d:.46s"></div>
+      <ul class="spec rv" style="--d:.54s">
+        <li>Acquis <b>portée · notes · durées · mesures</b></li>
+        <li>En cours <b>altérations · gammes majeure et mineures</b></li>
+        <li>Ensuite <b>accords, puis septièmes</b></li>
+        <li>Puis <b>progressions · lydien · dorien</b></li>
+        <li>Enfin <b>mastering · pochette · DistroKid</b></li>
+      </ul>
+      <p class="txt rv" style="--d:.66s;margin-top:clamp(16px,2.4vh,24px)">Vingt minutes par jour valent mieux que dix heures le samedi.</p>
+    </div>
+  </section>
+
+  <p class="hint" id="hint">← → · Défilement · Glisser</p>
+
+  <div class="bar">
+    <div class="scrub" id="scrub" role="tablist" aria-label="Chapitres"></div>
+    <div class="bar-row">
+      <div class="meta"><i class="beat"></i><b id="cn">01</b><span>/</span><span id="tn">08</span><span id="cl"></span></div>
+      <div class="acts">
+        <button class="ar" id="prev" aria-label="Chapitre précédent">←</button>
+        <button class="ar" id="next" aria-label="Chapitre suivant">→</button>
+        <button id="fs"><span class="lbl">Plein écran</span></button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+
+<script>
+(function(){
+  var W = 1600, H = 900;          // scene viewBox
+  var NS = 'http://www.w3.org/2000/svg';
+
+  /* seeded PRNG so every scene is stable across reloads */
+  function prng(seed){
+    var s = seed >>> 0;
+    return function(){
+      s = (s * 1664525 + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+
+  /* one silhouette ridge, as a closed path */
+  function ridge(rand, baseY, amp, segs, phase){
+    var pts = [], i;
+    for (i = 0; i <= segs; i++){
+      var x = (i / segs) * W;
+      var wave = Math.sin(i * 0.7 + phase) * 0.5 + 0.5;
+      var y = baseY - wave * amp - rand() * amp * 0.45;
+      pts.push([x, y]);
+    }
+    var d = 'M0,' + H + ' L0,' + pts[0][1].toFixed(1);
+    for (i = 0; i < pts.length - 1; i++){
+      var xc = ((pts[i][0] + pts[i+1][0]) / 2).toFixed(1);
+      var yc = ((pts[i][1] + pts[i+1][1]) / 2).toFixed(1);
+      d += ' Q' + pts[i][0].toFixed(1) + ',' + pts[i][1].toFixed(1) + ' ' + xc + ',' + yc;
+    }
+    d += ' L' + W + ',' + pts[pts.length-1][1].toFixed(1) + ' L' + W + ',' + H + ' Z';
+    return { d: d, pts: pts };
+  }
+
+  /* conifer silhouettes sitting on a ridge */
+  function conifers(rand, pts, count, hMin, hMax){
+    var d = '';
+    for (var i = 0; i < count; i++){
+      var t = rand();
+      var k = Math.min(pts.length - 2, Math.floor(t * (pts.length - 1)));
+      var f = t * (pts.length - 1) - k;
+      var x = pts[k][0] + (pts[k+1][0] - pts[k][0]) * f;
+      var y = pts[k][1] + (pts[k+1][1] - pts[k][1]) * f;
+      var h = hMin + rand() * (hMax - hMin);
+      var w = h * (0.20 + rand() * 0.12);
+      // a slightly stepped conifer, not a plain triangle
+      d += 'M' + (x - w).toFixed(1) + ',' + (y + 2).toFixed(1) +
+           ' L' + x.toFixed(1) + ',' + (y - h).toFixed(1) +
+           ' L' + (x + w).toFixed(1) + ',' + (y + 2).toFixed(1) + ' Z';
+    }
+    return d;
+  }
+
+  var MOODS = {
+    night:   { moonX:.72, moonY:.24, warm:.18, layers:6, dense:1 },
+    fog:     { moonX:.38, moonY:.30, warm:.10, layers:7, dense:.7 },
+    distant: { moonX:.80, moonY:.18, warm:.06, layers:8, dense:.5 },
+    layers:  { moonX:.60, moonY:.22, warm:.14, layers:5, dense:1.15 },
+    dawn:    { moonX:.30, moonY:.34, warm:.52, layers:6, dense:.9 }
+  };
+
+  /* mix two hex colours */
+  function mix(a, b, t){
+    function p(h){ return [parseInt(h.substr(1,2),16), parseInt(h.substr(3,2),16), parseInt(h.substr(5,2),16)]; }
+    var A = p(a), B = p(b);
+    return '#' + [0,1,2].map(function(i){
+      return Math.round(A[i] + (B[i]-A[i])*t).toString(16).padStart(2,'0');
+    }).join('');
+  }
+
+  function buildScene(host, seed, moodName){
+    var m = MOODS[moodName] || MOODS.night;
+    var rand = prng(seed);
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    svg.setAttribute('aria-hidden', 'true');
+
+    var mx = m.moonX * W, my = m.moonY * H;
+
+    var defs = document.createElementNS(NS, 'defs');
+    defs.innerHTML =
+      '<radialGradient id="sky' + seed + '" cx="' + (m.moonX*100) + '%" cy="' + (m.moonY*100) + '%" r="78%">' +
+        '<stop offset="0%" stop-color="' + mix('#2A3E63', '#6B4E33', m.warm) + '"/>' +
+        '<stop offset="42%" stop-color="' + mix('#111C33', '#2A2233', m.warm*.6) + '"/>' +
+        '<stop offset="100%" stop-color="#05080F"/>' +
+      '</radialGradient>' +
+      '<radialGradient id="moon' + seed + '" cx="50%" cy="50%" r="50%">' +
+        '<stop offset="0%" stop-color="' + mix('#DCE8FA', '#F0C89A', m.warm) + '" stop-opacity=".95"/>' +
+        '<stop offset="26%" stop-color="' + mix('#9DB6DC', '#D8A06A', m.warm) + '" stop-opacity=".30"/>' +
+        '<stop offset="100%" stop-color="#9DB6DC" stop-opacity="0"/>' +
+      '</radialGradient>';
+    svg.appendChild(defs);
+
+    var sky = document.createElementNS(NS, 'rect');
+    sky.setAttribute('width', W); sky.setAttribute('height', H);
+    sky.setAttribute('fill', 'url(#sky' + seed + ')');
+    svg.appendChild(sky);
+
+    // moon halo + disc
+    var halo = document.createElementNS(NS, 'circle');
+    halo.setAttribute('cx', mx); halo.setAttribute('cy', my); halo.setAttribute('r', 260);
+    halo.setAttribute('fill', 'url(#moon' + seed + ')');
+    svg.appendChild(halo);
+    var disc = document.createElementNS(NS, 'circle');
+    disc.setAttribute('cx', mx); disc.setAttribute('cy', my); disc.setAttribute('r', 15);
+    disc.setAttribute('fill', mix('#E8F0FC', '#F5D2A8', m.warm));
+    disc.setAttribute('opacity', '.9');
+    svg.appendChild(disc);
+
+    // ridges, far → near
+    var n = m.layers;
+    for (var i = 0; i < n; i++){
+      var t = i / (n - 1);                       // 0 = far, 1 = near
+      var baseY = H * (0.50 + t * 0.56);
+      var amp   = H * (0.055 + (1 - t) * 0.15);
+      var r = ridge(rand, baseY, amp, 9 + Math.floor(rand()*5), rand() * 6.3);
+
+      var far  = mix('#26364F', '#3B3A46', m.warm);
+      var near = '#050810';
+      var fill = mix(far, near, Math.pow(t, .82));
+
+      var g = document.createElementNS(NS, 'g');
+      var path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', r.d);
+      path.setAttribute('fill', fill);
+      g.appendChild(path);
+
+      if (t > 0.28){
+        var cd = conifers(rand, r.pts,
+                  Math.round((14 + t * 40) * m.dense),
+                  H * (0.018 + t * 0.05), H * (0.045 + t * 0.11));
+        if (cd){
+          var tp = document.createElementNS(NS, 'path');
+          tp.setAttribute('d', cd);
+          tp.setAttribute('fill', fill);
+          g.appendChild(tp);
+        }
+      }
+      // haze veil hugging each ridge — a flat rect would leave a hard seam,
+      // so it fades in and out vertically
+      var hz = mix('#7E97C0', '#C09A78', m.warm);
+      var peak = (0.17 * (1 - t) + 0.03);
+      var gid = 'hz' + seed + '_' + i;
+      var lg = document.createElementNS(NS, 'linearGradient');
+      lg.setAttribute('id', gid);
+      lg.setAttribute('x1', '0'); lg.setAttribute('y1', '0');
+      lg.setAttribute('x2', '0'); lg.setAttribute('y2', '1');
+      [[0,0],[0.22,1],[0.6,0.4],[1,0]].forEach(function(s){
+        var st = document.createElementNS(NS, 'stop');
+        st.setAttribute('offset', (s[0]*100) + '%');
+        st.setAttribute('stop-color', hz);
+        st.setAttribute('stop-opacity', (peak * s[1]).toFixed(4));
+        lg.appendChild(st);
+      });
+      defs.appendChild(lg);
+
+      var veil = document.createElementNS(NS, 'rect');
+      veil.setAttribute('y', (baseY - amp - H * 0.08).toFixed(1));
+      veil.setAttribute('width', W);
+      veil.setAttribute('height', (H * 0.62).toFixed(1));
+      veil.setAttribute('fill', 'url(#' + gid + ')');
+      g.appendChild(veil);
+
+      svg.appendChild(g);
+    }
+    host.insertBefore(svg, host.firstChild);
+  }
+
+  /* ── deck controller ─────────────────────────────────── */
+  var chapters = [].slice.call(document.querySelectorAll('.chapter'));
+  var n = chapters.length, i = 0, seen = {};
+  var scrub = document.getElementById('scrub');
+  var cn = document.getElementById('cn'), cl = document.getElementById('cl');
+  var prevB = document.getElementById('prev'), nextB = document.getElementById('next');
+  var hint = document.getElementById('hint');
+
+  document.getElementById('tn').textContent = String(n).padStart(2,'0');
+
+  chapters.forEach(function(ch, k){
+    buildScene(ch.querySelector('.scene'), parseInt(ch.dataset.seed,10) || (k+1)*37, ch.dataset.mood);
+    var b = document.createElement('button');
+    b.setAttribute('role','tab');
+    b.setAttribute('aria-label', 'Chapitre ' + (k+1) + ' — ' + ch.getAttribute('aria-label'));
+    b.addEventListener('click', function(){ go(k); });
+    scrub.appendChild(b);
+  });
+  var ticks = [].slice.call(scrub.children);
+
+  function go(k, quiet){
+    k = Math.max(0, Math.min(n-1, k));
+    if (k !== i){
+      chapters[k].querySelectorAll('.rv').forEach(function(el){
+        el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+      });
+    }
+    i = k; seen[k] = true;
+    chapters.forEach(function(c, x){
+      c.classList.toggle('on', x === k);
+      c.setAttribute('aria-hidden', x === k ? 'false' : 'true');
+    });
+    ticks.forEach(function(t, x){
+      t.classList.toggle('on', x === k);
+      t.classList.toggle('seen', x !== k && !!seen[x]);
+      t.setAttribute('aria-selected', x === k ? 'true' : 'false');
+    });
+    cn.textContent = String(k+1).padStart(2,'0');
+    cl.textContent = '· ' + chapters[k].getAttribute('aria-label');
+    prevB.disabled = k === 0;
+    nextB.disabled = k === n-1;
+    if (!quiet) history.replaceState(null, '', '#' + (k+1));
+    if (k > 0) hint.classList.add('off');
+  }
+
+  prevB.addEventListener('click', function(){ go(i-1); });
+  nextB.addEventListener('click', function(){ go(i+1); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' '){ e.preventDefault(); go(i+1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp'){ e.preventDefault(); go(i-1); }
+    else if (e.key === 'Home'){ e.preventDefault(); go(0); }
+    else if (e.key === 'End'){ e.preventDefault(); go(n-1); }
+    else if (e.key === 'f' || e.key === 'F'){ toggleFs(); }
+  });
+
+  /* wheel — throttled so one gesture moves one chapter */
+  var lock = false;
+  document.addEventListener('wheel', function(e){
+    var pl = e.target.closest && e.target.closest('.plate');
+    if (pl && pl.scrollHeight > pl.clientHeight + 2) return;   // let a long plate scroll
+    if (lock) return;
+    if (Math.abs(e.deltaY) < 18) return;
+    lock = true;
+    go(e.deltaY > 0 ? i+1 : i-1);
+    setTimeout(function(){ lock = false; }, 900);
+  }, {passive:true});
+
+  /* touch */
+  var x0=null, y0=null;
+  document.addEventListener('touchstart', function(e){
+    x0 = e.changedTouches[0].clientX; y0 = e.changedTouches[0].clientY;
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)*1.4) go(dx < 0 ? i+1 : i-1);
+    else if (Math.abs(dy) > 70 && Math.abs(dy) > Math.abs(dx)*1.4) go(dy < 0 ? i+1 : i-1);
+    x0 = y0 = null;
+  }, {passive:true});
+
+  function toggleFs(){
+    if (!document.fullscreenElement){
+      if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+    } else if (document.exitFullscreen) document.exitFullscreen();
+  }
+  document.getElementById('fs').addEventListener('click', toggleFs);
+
+  var start = parseInt((location.hash||'').replace('#',''), 10);
+  go(isNaN(start) ? 0 : start-1, true);
+  setTimeout(function(){ hint.classList.add('off'); }, 7000);
+})();
+</script>
+
+</body>
+</html>
