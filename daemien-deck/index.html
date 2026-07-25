@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Dæmien — Dossier artistique</title>
+<meta name="description" content="Dossier artistique de Dæmien : lo-fi ambient éthéré, Montréal. Identité, références, méthode de production et feuille de route.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&family=JetBrains+Mono:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#05080E;
+  --night:#0A101C;
+  --mist:#16203A;
+  --frost:#CBD7EA;
+  --frost-2:#8394B2;
+  --muted:#4E5D76;
+  --moon:#EAF0FA;
+  --glow:#7FA6D8;
+  --ember:#CB9A6B;
+  --disp:"Cormorant Garamond", Georgia, serif;
+  --ui:"Jost", "Avenir Next", sans-serif;
+  --mono:"JetBrains Mono", "SF Mono", monospace;
+  /* one bar at 95 BPM in half-time feel = the pulse of Snowfall */
+  --pulse:1.263s;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:var(--void);
+  color:var(--frost);
+  font-family:var(--ui);
+  font-weight:300;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── atmosphere ─────────────────────────────────────────────── */
+.atmos{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.atmos b{
+  position:absolute;display:block;border-radius:50%;
+  filter:blur(90px);will-change:transform;
+}
+.a1{
+  width:80vmax;height:80vmax;left:-22vmax;top:-26vmax;
+  background:radial-gradient(circle,rgba(28,54,102,.62),transparent 68%);
+  animation:drift1 96s ease-in-out infinite;
+}
+.a2{
+  width:66vmax;height:66vmax;right:-20vmax;bottom:-24vmax;
+  background:radial-gradient(circle,rgba(20,40,78,.55),transparent 70%);
+  animation:drift2 124s ease-in-out infinite;
+}
+.a3{
+  width:44vmax;height:44vmax;left:38%;top:24%;
+  background:radial-gradient(circle,rgba(120,90,60,.14),transparent 72%);
+  animation:drift3 152s ease-in-out infinite;
+}
+@keyframes drift1{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(7vw,5vh,0) scale(1.14)}
+}
+@keyframes drift2{
+  0%,100%{transform:translate3d(0,0,0) scale(1.06)}
+  50%{transform:translate3d(-8vw,-6vh,0) scale(.92)}
+}
+@keyframes drift3{
+  0%,100%{transform:translate3d(0,0,0) scale(.9);opacity:.7}
+  50%{transform:translate3d(-11vw,8vh,0) scale(1.2);opacity:1}
+}
+
+/* vignette + grain */
+.vig{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%,transparent 34%,rgba(3,5,10,.72) 100%);
+}
+.grain{
+  position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.14;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:shift 7s steps(5) infinite;
+}
+@keyframes shift{
+  0%,100%{transform:translate(0,0)}20%{transform:translate(-2%,1%)}
+  40%{transform:translate(1%,-2%)}60%{transform:translate(-1%,-1%)}80%{transform:translate(2%,2%)}
+}
+
+/* ── deck shell ─────────────────────────────────────────────── */
+.deck{position:relative;z-index:3;height:100%;width:100%}
+.slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(28px,6vw,90px) clamp(24px,7vw,120px) clamp(76px,9vw,110px);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .9s ease, visibility .9s;
+  overflow-y:auto;overflow-x:hidden;
+}
+.slide.active{opacity:1;visibility:visible;pointer-events:auto}
+.inner{width:100%;max-width:1080px;margin:0 auto}
+
+/* staggered reveal */
+.r{opacity:0;transform:translateY(26px);filter:blur(9px)}
+.slide.active .r{
+  animation:rise 1.25s cubic-bezier(.16,.84,.26,1) forwards;
+  animation-delay:var(--d,0s);
+}
+@keyframes rise{to{opacity:1;transform:none;filter:blur(0)}}
+
+/* ── typography ─────────────────────────────────────────────── */
+.eyebrow{
+  font-family:var(--ui);font-weight:300;
+  text-transform:uppercase;letter-spacing:.44em;
+  font-size:clamp(.6rem,1.05vw,.72rem);
+  color:var(--glow);margin-bottom:clamp(22px,3.4vw,40px);
+}
+h1{
+  font-family:var(--disp);font-weight:300;
+  font-size:clamp(4rem,17vw,15rem);
+  line-height:.92;letter-spacing:.04em;margin:0;
+  color:var(--moon);
+}
+h2{
+  font-family:var(--disp);font-weight:300;
+  font-size:clamp(2.2rem,6.6vw,5rem);
+  line-height:1.04;letter-spacing:.005em;margin:0 0 clamp(18px,2.6vw,32px);
+  color:var(--moon);
+}
+h2 em{font-style:italic;color:var(--glow)}
+h2 .warm{font-style:italic;color:var(--ember)}
+.lede{
+  font-family:var(--disp);font-weight:300;font-style:italic;
+  font-size:clamp(1.15rem,2.5vw,1.85rem);
+  line-height:1.5;color:var(--frost-2);max-width:44ch;margin:0;
+}
+p{margin:0 0 1em;line-height:1.72;color:var(--frost-2);font-size:clamp(.94rem,1.3vw,1.06rem)}
+p:last-child{margin-bottom:0}
+strong{color:var(--frost);font-weight:400}
+.mono{font-family:var(--mono);font-weight:300;letter-spacing:-.01em}
+
+/* ── slide 1 : title ────────────────────────────────────────── */
+.title-slide{justify-content:center;align-items:center;text-align:center}
+.title-slide h1{position:relative}
+.sub{
+  font-family:var(--ui);font-weight:200;
+  text-transform:uppercase;letter-spacing:.52em;
+  font-size:clamp(.62rem,1.35vw,.86rem);
+  color:var(--frost-2);margin-top:clamp(26px,3.4vw,42px);
+  padding-left:.52em;
+}
+.pulse-line{
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  margin-top:clamp(38px,5vw,64px);
+}
+.pulse-line span{height:1px;width:clamp(46px,9vw,110px);background:linear-gradient(90deg,transparent,var(--muted))}
+.pulse-line span:last-child{background:linear-gradient(90deg,var(--muted),transparent)}
+.dot{
+  width:7px;height:7px;border-radius:50%;background:var(--ember);
+  animation:breathe var(--pulse) cubic-bezier(.4,0,.6,1) infinite;
+}
+@keyframes breathe{
+  0%,100%{transform:scale(1);opacity:.42;box-shadow:0 0 0 0 rgba(203,154,107,.34)}
+  22%{transform:scale(1.55);opacity:1;box-shadow:0 0 22px 4px rgba(203,154,107,.22)}
+}
+.tempo-note{
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;
+  color:var(--muted);margin-top:20px;text-transform:uppercase;
+}
+
+/* ── two-column ─────────────────────────────────────────────── */
+.cols{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(28px,5vw,72px);align-items:start;
+}
+.cols-13{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+
+/* ── reference list ─────────────────────────────────────────── */
+.refs{list-style:none;margin:0;padding:0;border-top:1px solid rgba(126,150,190,.16)}
+.refs li{
+  display:flex;justify-content:space-between;align-items:baseline;gap:22px;
+  padding:clamp(10px,1.45vw,15px) 0;
+  border-bottom:1px solid rgba(126,150,190,.16);
+  transition:padding-left .55s cubic-bezier(.16,.84,.26,1),border-color .55s;
+}
+.refs li:hover{padding-left:14px;border-bottom-color:rgba(127,166,216,.42)}
+.refs .t{
+  font-family:var(--disp);font-size:clamp(1.15rem,2.4vw,1.72rem);
+  color:var(--frost);font-weight:400;line-height:1.2;
+}
+.refs .t i{font-style:italic;color:var(--frost-2);font-size:.82em;display:block;margin-top:3px;letter-spacing:.01em}
+.refs .k{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;
+  color:var(--muted);text-transform:uppercase;text-align:right;flex-shrink:0;
+}
+
+/* ── equation ───────────────────────────────────────────────── */
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(12px,2.4vw,28px);margin:clamp(24px,3.6vw,44px) 0}
+.eq .term{
+  font-family:var(--disp);font-size:clamp(1.15rem,2.9vw,2.15rem);
+  color:var(--frost);font-weight:300;
+}
+.eq .op{font-family:var(--ui);font-weight:200;font-size:clamp(1rem,2.2vw,1.6rem);color:var(--glow)}
+.eq .res{
+  font-family:var(--disp);font-style:italic;
+  font-size:clamp(1.3rem,3.4vw,2.5rem);color:var(--ember);
+}
+
+/* ── meters (single-hue magnitude, direct-labelled) ─────────── */
+.meters{margin:0;padding:0}
+.meter{margin-bottom:clamp(15px,2.1vw,22px)}
+.meter:last-child{margin-bottom:0}
+.meter .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;gap:14px}
+.meter .lb{
+  font-family:var(--ui);font-weight:300;font-size:clamp(.76rem,1.15vw,.88rem);
+  letter-spacing:.1em;text-transform:uppercase;color:var(--frost-2);
+}
+.meter .vl{font-family:var(--mono);font-size:clamp(.76rem,1.15vw,.88rem);color:var(--frost)}
+.meter .track{height:3px;background:rgba(126,150,190,.14);position:relative;border-radius:2px}
+.meter .track i{
+  position:absolute;left:0;top:0;height:100%;width:0;
+  background:var(--glow);border-radius:0 2px 2px 0;display:block;
+  transition:width 1.5s cubic-bezier(.16,.84,.26,1);
+}
+.meter.warm .track i{background:var(--ember)}
+.slide.active .meter .track i{width:var(--w)}
+
+/* ── stat row ───────────────────────────────────────────────── */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:clamp(16px,2.6vw,34px);margin-bottom:clamp(26px,3.6vw,42px)}
+.stat .v{
+  font-family:var(--disp);font-weight:300;
+  font-size:clamp(2rem,4.6vw,3.4rem);line-height:1;color:var(--moon);
+}
+.stat .v small{font-size:.4em;color:var(--frost-2);margin-left:.25em;letter-spacing:.08em}
+.stat .k{
+  font-family:var(--ui);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--muted);margin-top:11px;
+}
+
+/* ── chords ─────────────────────────────────────────────────── */
+.chords{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(10px,2vw,20px)}
+.chord{
+  font-family:var(--mono);font-weight:300;
+  font-size:clamp(.94rem,1.9vw,1.35rem);
+  color:var(--frost);padding:clamp(9px,1.3vw,14px) clamp(13px,1.9vw,20px);
+  border:1px solid rgba(126,150,190,.24);border-radius:2px;
+  transition:border-color .5s,color .5s,transform .5s;
+}
+.chord:hover{border-color:var(--glow);color:var(--moon);transform:translateY(-3px)}
+.arrow{color:var(--muted);font-size:.9rem}
+
+/* ── layer stack ────────────────────────────────────────────── */
+.layers{display:flex;flex-direction:column-reverse;gap:0}
+.layer{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  gap:clamp(14px,2.8vw,32px);align-items:center;
+  padding:clamp(13px,2vw,19px) clamp(14px,2vw,22px);
+  border-left:2px solid var(--mist);
+  transition:border-color .55s,background-color .55s,transform .55s;
+}
+.layer:hover{border-left-color:var(--glow);background:rgba(127,166,216,.05);transform:translateX(5px)}
+.layer .n{font-family:var(--mono);font-size:.68rem;color:var(--muted)}
+.layer .nm{font-family:var(--disp);font-size:clamp(1.05rem,2.1vw,1.5rem);color:var(--frost)}
+.layer .nm i{display:block;font-family:var(--ui);font-style:normal;font-size:.62em;color:var(--frost-2);letter-spacing:.04em;margin-top:4px}
+.layer .amt{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;text-align:right}
+
+/* ── plugin grid ────────────────────────────────────────────── */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;border-top:1px solid rgba(126,150,190,.16)}
+.tool{
+  padding:clamp(17px,2.4vw,26px) clamp(15px,2vw,24px);
+  border-bottom:1px solid rgba(126,150,190,.16);
+  border-right:1px solid rgba(126,150,190,.16);
+  position:relative;overflow:hidden;
+}
+.tool::after{
+  content:"";position:absolute;left:0;bottom:0;height:1px;width:0;
+  background:var(--glow);transition:width .7s cubic-bezier(.16,.84,.26,1);
+}
+.tool:hover::after{width:100%}
+.tool .nm{font-family:var(--disp);font-size:clamp(1.1rem,2.1vw,1.45rem);color:var(--frost)}
+.tool .ds{font-size:.8rem;color:var(--frost-2);margin-top:7px;line-height:1.5}
+.tool .tag{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  margin-top:12px;display:inline-block;
+}
+.tag.have{color:var(--glow)}
+.tag.soon{color:var(--muted)}
+.tag.dream{color:var(--ember)}
+
+/* ── project cards ──────────────────────────────────────────── */
+.projs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:clamp(22px,3.6vw,48px)}
+.proj{border-top:1px solid rgba(126,150,190,.28);padding-top:clamp(18px,2.4vw,26px)}
+.proj .no{font-family:var(--mono);font-size:.64rem;letter-spacing:.2em;color:var(--glow);text-transform:uppercase}
+.proj.b .no{color:var(--ember)}
+.proj h3{font-family:var(--disp);font-weight:300;font-size:clamp(1.5rem,3.2vw,2.2rem);color:var(--moon);margin:14px 0 14px;line-height:1.1}
+.spec{display:flex;flex-wrap:wrap;gap:7px 20px;margin-top:16px}
+.spec span{font-family:var(--mono);font-size:.7rem;color:var(--muted);letter-spacing:.04em}
+.spec b{color:var(--frost-2);font-weight:300}
+
+/* ── roadmap ────────────────────────────────────────────────── */
+.road{list-style:none;margin:0;padding:0}
+.road li{
+  display:grid;grid-template-columns:auto minmax(0,1fr);
+  gap:clamp(16px,2.6vw,30px);align-items:baseline;
+  padding:clamp(12px,1.8vw,17px) 0;border-bottom:1px solid rgba(126,150,190,.13);
+}
+.road .st{
+  font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;
+  width:clamp(58px,7vw,86px);flex-shrink:0;
+}
+.road .done .st{color:var(--glow)}
+.road .now .st{color:var(--ember)}
+.road .next .st{color:var(--muted)}
+.road .tx{font-size:clamp(.92rem,1.5vw,1.06rem);color:var(--frost-2);line-height:1.5}
+.road .now .tx{color:var(--frost)}
+
+/* ── closing ────────────────────────────────────────────────── */
+.close-slide{justify-content:center;align-items:center;text-align:center}
+.cat{
+  font-family:var(--mono);font-weight:200;
+  font-size:clamp(2.6rem,10vw,7rem);letter-spacing:.16em;
+  color:var(--moon);line-height:1;
+}
+.cat-sub{
+  font-family:var(--ui);font-weight:200;text-transform:uppercase;
+  letter-spacing:.46em;font-size:clamp(.6rem,1.2vw,.76rem);
+  color:var(--frost-2);margin-top:clamp(24px,3.4vw,38px);padding-left:.46em;
+}
+
+/* ── chrome / navigation ────────────────────────────────────── */
+.chrome{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:18px;padding:clamp(14px,2vw,26px) clamp(20px,4vw,48px);
+  padding-bottom:max(clamp(14px,2vw,26px),env(safe-area-inset-bottom));
+  pointer-events:none;
+}
+.chrome > *{pointer-events:auto}
+.dots{display:flex;gap:8px;align-items:center}
+.dots button{
+  width:22px;height:2px;padding:0;border:0;cursor:pointer;
+  background:rgba(126,150,190,.26);transition:background-color .5s,width .5s;
+}
+.dots button:hover{background:rgba(126,150,190,.55)}
+.dots button.on{background:var(--glow);width:34px}
+.ctr{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;color:var(--muted);
+  display:flex;align-items:center;gap:10px;
+}
+.ctr b{color:var(--frost);font-weight:300}
+.nav{display:flex;gap:8px}
+.nav button, .fs{
+  width:38px;height:32px;border:1px solid rgba(126,150,190,.22);
+  background:transparent;color:var(--frost-2);cursor:pointer;
+  font-family:var(--ui);font-size:.86rem;line-height:1;
+  transition:border-color .4s,color .4s,background-color .4s;
+  display:flex;align-items:center;justify-content:center;
+}
+.nav button:hover,.fs:hover{border-color:var(--glow);color:var(--moon);background:rgba(127,166,216,.08)}
+.nav button:disabled{opacity:.28;cursor:default}
+.nav button:disabled:hover{border-color:rgba(126,150,190,.22);color:var(--frost-2);background:transparent}
+/* must out-specify `.nav button`, which sets a fixed 38px width */
+.nav .fs{
+  width:auto;padding:0 13px;font-size:.62rem;letter-spacing:.18em;
+  text-transform:uppercase;white-space:nowrap;flex-shrink:0;
+}
+
+.progress{
+  position:fixed;top:0;left:0;height:1px;z-index:21;
+  background:linear-gradient(90deg,var(--glow),var(--ember));
+  transition:width .9s cubic-bezier(.16,.84,.26,1);
+}
+
+.hint{
+  position:fixed;z-index:20;left:50%;transform:translateX(-50%);
+  bottom:clamp(60px,8vw,84px);
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;
+  color:var(--muted);text-transform:uppercase;
+  transition:opacity 1s;pointer-events:none;
+}
+.hint.gone{opacity:0}
+
+/* ── responsive ─────────────────────────────────────────────── */
+/* short viewports: vertical rhythm must answer to height, not width */
+@media (max-height:880px){
+  .slide{
+    padding-top:clamp(22px,4.2vh,52px);
+    padding-bottom:clamp(66px,9vh,88px);
+  }
+  h2{margin-bottom:clamp(12px,2.1vh,24px)}
+  .eyebrow{margin-bottom:clamp(13px,2.4vh,26px)}
+  .stats{margin-bottom:clamp(18px,3vh,32px)}
+  .eq{margin:clamp(18px,3vh,34px) 0}
+}
+
+@media (max-width:820px){
+  .cols,.cols-13{grid-template-columns:1fr;gap:clamp(22px,5vw,34px)}
+  .tool{border-right:0}
+  .dots{display:none}
+  .slide{padding-bottom:96px}
+}
+@media (max-width:520px){
+  .tools{grid-template-columns:1fr 1fr}
+  .tool{padding:13px 12px}
+  .tool .ds{font-size:.72rem;margin-top:5px}
+  .tool .tag{margin-top:8px}
+  .refs li{flex-direction:column;gap:5px}
+  .refs .k{text-align:left}
+  .layer{grid-template-columns:auto minmax(0,1fr);gap:14px}
+  .layer .amt{grid-column:2;text-align:left}
+  .fs{display:none}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .atmos b,.grain,.dot{animation:none!important}
+  .r{opacity:1;transform:none;filter:none}
+  .slide.active .r{animation:none}
+  .meter .track i{transition:none;width:var(--w)}
+  *{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="atmos" aria-hidden="true">
+  <b class="a1"></b><b class="a2"></b><b class="a3"></b>
+</div>
+<div class="vig" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="prog" aria-hidden="true"></div>
+
+<main class="deck" id="deck">
+
+  <!-- 1 ────────────────────────────────────────────────────── -->
+  <section class="slide title-slide" aria-label="Titre">
+    <div class="inner">
+      <h1 class="r" style="--d:.15s">Dæmien</h1>
+      <p class="sub r" style="--d:.5s">Lo-fi ambient éthéré — Montréal</p>
+      <div class="pulse-line r" style="--d:.8s">
+        <span></span><i class="dot"></i><span></span>
+      </div>
+      <p class="tempo-note r" style="--d:1s">95 BPM · half-time · F majeur</p>
+    </div>
+  </section>
+
+  <!-- 2 ────────────────────────────────────────────────────── -->
+  <section class="slide" aria-label="Anemoia">
+    <div class="inner">
+      <p class="eyebrow r">L'intention</p>
+      <h2 class="r" style="--d:.12s">Anemoia</h2>
+      <div class="cols">
+        <p class="lede r" style="--d:.26s">La nostalgie d'un lieu où l'on n'est jamais allé, d'une époque que l'on n'a pas vécue.</p>
+        <div class="r" style="--d:.42s">
+          <p>Ce n'est pas une métaphore. C'est une sensation physique : une chaleur diffuse dans le ventre, une pression douce, qui arrive dans les <strong>trois premières secondes</strong> d'un morceau.</p>
+          <p>Elle naît d'une combinaison précise — <strong>mélancolie et beauté simultanées</strong>. Pas l'une puis l'autre. Les deux dans le même accord.</p>
+          <p>L'image mentale est toujours la même : un <strong>monde flottant, hors du temps</strong>. C'est ce monde que la musique doit rendre audible.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 ────────────────────────────────────────────────────── -->
+  <section class="slide" aria-label="Le genre">
+    <div class="inner">
+      <p class="eyebrow r">Le territoire</p>
+      <h2 class="r" style="--d:.12s">Un genre <em>sans nom stable</em></h2>
+      <div class="eq r" style="--d:.3s">
+        <span class="term">Chillwave</span>
+        <span class="op">+</span>
+        <span class="term">Ambient</span>
+        <span class="op">+</span>
+        <span class="term">Fantasy médiévale</span>
+        <span class="op">=</span>
+        <span class="res">Ethereal lo-fi ambient</span>
+      </div>
+      <div class="cols r" style="--d:.5s">
+        <p>Le milieu l'appelle aussi <strong>« russian wave »</strong> — le courant né autour d'Oneheart. Aucune de ces étiquettes n'est officielle, et c'est un avantage : le territoire n'est pas encore saturé.</p>
+        <p>Les marqueurs sont constants : <strong>aucune percussion</strong>, des nappes très longues, des hautes fréquences coupées, une réverbération immense, et une saturation à bande qui donne la texture cassette.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 ────────────────────────────────────────────────────── -->
+  <section class="slide" aria-label="Références">
+    <div class="inner">
+      <p class="eyebrow r">Les repères</p>
+      <h2 class="r" style="--d:.1s">Généalogie</h2>
+      <ul class="refs">
+        <li class="r" style="--d:.24s"><span class="t">Oneheart × Reidenshi<i>Snowfall</i></span><span class="k">Référence centrale</span></li>
+        <li class="r" style="--d:.32s"><span class="t">C418<i>Sweden · Wet Hands · Aria Math</i></span><span class="k">Minecraft OST</span></li>
+        <li class="r" style="--d:.4s"><span class="t">Hide<i>Slow</i></span><span class="k">Ambient médiéval</span></li>
+        <li class="r" style="--d:.48s"><span class="t">Jeremy Soule<i>Secunda · Harvest Dawn</i></span><span class="k">Skyrim · Oblivion</span></li>
+        <li class="r" style="--d:.56s"><span class="t">The Caretaker<i>Libet's Delay</i></span><span class="k">Hauntologie</span></li>
+        <li class="r" style="--d:.64s"><span class="t">7 Weeks and 3 Days</span><span class="k">Backrooms · liminal</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5 ────────────────────────────────────────────────────── -->
+  <section class="slide" aria-label="ADN de Snowfall">
+    <div class="inner">
+      <p class="eyebrow r">Analyse</p>
+      <h2 class="r" style="--d:.1s">L'ADN de <em>Snowfall</em></h2>
+      <div class="stats r" style="--d:.24s">
+        <div class="stat"><div class="v">95<small>BPM</small></div><div class="k">Half-time ≈ 47</div></div>
+        <div class="stat"><div class="v">F</div><div class="k">Majeur</div></div>
+        <div class="stat"><div class="v">−27<small>dB</small></div><div class="k">Niveau moyen</div></div>
+      </div>
+      <div class="cols cols-13">
+        <div class="r" style="--d:.4s">
+          <p>Le contraste est tout : une mélodie de <strong>trois notes</strong> posée sur des accords <strong>très riches</strong>. La simplicité en haut, la complexité en dessous.</p>
+          <div class="chords" style="margin-top:22px">
+            <span class="chord">Fmaj7</span><span class="arrow">→</span>
+            <span class="chord">Gm7</span><span class="arrow">→</span>
+            <span class="chord">Dm9</span>
+          </div>
+          <div class="chords" style="margin-top:14px">
+            <span class="chord">F</span><span class="arrow">→</span>
+            <span class="chord">A</span><span class="arrow">→</span>
+            <span class="chord">B♭</span>
+          </div>
+        </div>
+        <div class="meters r" style="--d:.55s" role="img" aria-label="Attributs mesurés de Snowfall sur 100 : énergie 9, joie 8, complexité mélodique 20, acoustique 93, complexité harmonique 86.">
+          <div class="meter"><div class="top"><span class="lb">Énergie</span><span class="vl">9</span></div><div class="track"><i style="--w:9%"></i></div></div>
+          <div class="meter"><div class="top"><span class="lb">Joie</span><span class="vl">8</span></div><div class="track"><i style="--w:8%"></i></div></div>
+          <div class="meter"><div class="top"><span class="lb">Complexité mélodique</span><span class="vl">20</span></div><div class="track"><i style="--w:20%"></i></div></div>
+          <div class="meter"><div class="top"><span class="lb">Acoustique</span><span class="vl">93</span></div><div class="track"><i style="--w:93%"></i></div></div>
+          <div class="meter warm"><div class="top"><span class="lb">Complexité harmonique</span><span class="vl">86</span></div><div class="track"><i style="--w:86%"></i></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 ────────────────────────────────────────────────────── -->
+  <section class="slide" aria-label="La méthode">
+    <div class="inner">
+      <p class="eyebrow r">La méthode</p>
+      <h2 class="r" style="--d:.1s">Le silence fait <span class="warm">la moitié du travail</span></h2>
+      <div class="cols r" style="--d:.28s">
+        <p class="lede">Ce qui rend ce son reconnaissable n'est pas ce qu'on ajoute — c'est ce qu'on retire.</p>
+        <div>
+          <p><strong>Mélodie minimale, harmonie riche.</strong> Trois notes maximum, sur des accords de septième et de neuvième.</p>
+          <p><strong>D'énormes silences entre les notes.</strong> En half-time, une note tenue dure près de trois secondes réelles.</p>
+          <p><strong>Coupe des aigus.</strong> Tout au-dessus de 8 kHz disparaît : c'est ce qui crée l'effet « souvenir ».</p>
+          <p><strong>Réverbération démesurée</strong> et <strong>saturation à bande</strong> pour la chaleur cassette.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 ────────────────────────────────────────────────────── -->
+  <section class="slide" aria-label="Les couches">
+    <div class="inner">
+      <p class="eyebrow r">L'architecture</p>
+      <h2 class="r" style="--d:.1s">Cinq couches</h2>
+      <div class="layers">
+        <div class="layer r" style="--d:.24s"><span class="n">01</span><span class="nm">Fondation<i>Nappe chaude désaccordée — Vital</i></span><span class="amt">Toujours présente</span></div>
+        <div class="layer r" style="--d:.32s"><span class="n">02</span><span class="nm">Mélodie<i>Motif de 3 notes — LABS Soft Piano</i></span><span class="amt">Après l'intro</span></div>
+        <div class="layer r" style="--d:.4s"><span class="n">03</span><span class="nm">Atmosphère<i>Cordes gelées — LABS Frozen Strings</i></span><span class="amt">Presque inaudible</span></div>
+        <div class="layer r" style="--d:.48s"><span class="n">04</span><span class="nm">Touche médiévale<i>Harpe ou dulcimer — LABS</i></span><span class="amt">Très rare</span></div>
+        <div class="layer r" style="--d:.56s"><span class="n">05</span><span class="nm">Grain<i>Souffle de bande, bruit de vinyle</i></span><span class="amt">Imperceptible</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 ────────────────────────────────────────────────────── -->
+  <section class="slide" aria-label="L'atelier">
+    <div class="inner">
+      <p class="eyebrow r">L'atelier</p>
+      <h2 class="r" style="--d:.1s">Les outils</h2>
+      <div class="tools">
+        <div class="tool r" style="--d:.22s"><div class="nm">FL Studio</div><div class="ds">Le DAW. Celui d'Oneheart également.</div><span class="tag have">En place</span></div>
+        <div class="tool r" style="--d:.28s"><div class="nm">Vital</div><div class="ds">Synthé wavetable. Les nappes de fondation.</div><span class="tag have">Gratuit</span></div>
+        <div class="tool r" style="--d:.34s"><div class="nm">LABS</div><div class="ds">Spitfire Audio. Piano doux, cordes gelées, harpe.</div><span class="tag have">Gratuit</span></div>
+        <div class="tool r" style="--d:.4s"><div class="nm">Valhalla Supermassive</div><div class="ds">Réverbération. Mode Gemini, mix 50 %.</div><span class="tag have">Gratuit</span></div>
+        <div class="tool r" style="--d:.46s"><div class="nm">OldTapeEcho</div><div class="ds">Émulation de bande, en attendant mieux.</div><span class="tag soon">À prendre</span></div>
+        <div class="tool r" style="--d:.52s"><div class="nm">Arturia MELLO-FI</div><div class="ds">La chaleur cassette exacte d'Oneheart.</div><span class="tag soon">≈ 50 $</span></div>
+        <div class="tool r" style="--d:.58s"><div class="nm">u-he DIVA</div><div class="ds">Le synthé analogique principal du genre.</div><span class="tag dream">≈ 150 $</span></div>
+        <div class="tool r" style="--d:.64s"><div class="nm">Soundtoys Crystallizer</div><div class="ds">Texture granulaire figée.</div><span class="tag dream">Objectif</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 ────────────────────────────────────────────────────── -->
+  <section class="slide" aria-label="Les projets">
+    <div class="inner">
+      <p class="eyebrow r">En cours</p>
+      <h2 class="r" style="--d:.1s">Deux directions</h2>
+      <div class="projs">
+        <div class="proj r" style="--d:.26s">
+          <div class="no">Projet 01</div>
+          <h3>Le versant lumineux</h3>
+          <p>Ethereal lo-fi ambient dans la lignée directe de <em>Snowfall</em>. Chaleur, nostalgie, monde flottant.</p>
+          <div class="spec">
+            <span>TONALITÉ <b>F majeur</b></span><span>TEMPO <b>95 · half-time</b></span>
+            <span>ACCORDS <b>Fmaj7 → Gm7 → Dm9</b></span><span>PERCUSSION <b>aucune</b></span>
+          </div>
+        </div>
+        <div class="proj b r" style="--d:.4s">
+          <div class="no">Projet 02</div>
+          <h3>Le versant liminal</h3>
+          <p>Dreamcore et backrooms. Hantologie, motif corrompu, bourdon de néon. Référence : The Caretaker.</p>
+          <div class="spec">
+            <span>TONALITÉ <b>mineur · modal</b></span><span>TEMPO <b>48</b></span>
+            <span>TEXTURE <b>synthé désaccordé</b></span><span>ÉTRANGETÉ <b>70–80 %</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 ───────────────────────────────────────────────────── -->
+  <section class="slide" aria-label="Identité visuelle">
+    <div class="inner">
+      <p class="eyebrow r">L'image</p>
+      <h2 class="r" style="--d:.1s">Une forêt <em>bleu nuit</em></h2>
+      <div class="cols r" style="--d:.28s">
+        <p class="lede">Une silhouette solitaire, un sentier brumeux, aucun visage. Le spectateur doit pouvoir s'y projeter.</p>
+        <div>
+          <p><strong>Palette.</strong> Bleu minuit profond, brume froide, une seule source chaude — jamais deux.</p>
+          <p><strong>Règle.</strong> Aucun texte sur les pochettes hormis le nom. Le titre vit dans les métadonnées.</p>
+          <p><strong>Nom d'artiste.</strong> Dæmien — la ligature æ comme signature typographique constante.</p>
+          <p><strong>Catalogue.</strong> Préfixe <span class="mono">DM</span>, numérotation continue à partir de <span class="mono">DM0001</span>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 ───────────────────────────────────────────────────── -->
+  <section class="slide" aria-label="Feuille de route">
+    <div class="inner">
+      <p class="eyebrow r">La suite</p>
+      <h2 class="r" style="--d:.1s">Feuille de route</h2>
+      <ul class="road">
+        <li class="done r" style="--d:.22s"><span class="st">Acquis</span><span class="tx">Portée, notes, durées, mesures et signatures rythmiques</span></li>
+        <li class="now r" style="--d:.3s"><span class="st">En cours</span><span class="tx">Altérations, gamme majeure, gammes mineures — la base de tout le reste</span></li>
+        <li class="next r" style="--d:.38s"><span class="st">Ensuite</span><span class="tx">Introduction aux accords, puis accords de septième — c'est là que vit <em>Snowfall</em></span></li>
+        <li class="next r" style="--d:.46s"><span class="st">Ensuite</span><span class="tx">Progressions courantes, modes lydien et dorien</span></li>
+        <li class="next r" style="--d:.54s"><span class="st">Production</span><span class="tx">Premier morceau complet : intro, montée, sommet, sortie</span></li>
+        <li class="next r" style="--d:.62s"><span class="st">Sortie</span><span class="tx">Mastering, pochette, distribution DistroKid — <span class="mono">DM0001</span></span></li>
+      </ul>
+      <p class="r" style="--d:.74s;margin-top:clamp(24px,3.4vw,36px);max-width:52ch">Vingt minutes par jour valent mieux que dix heures le samedi. Oneheart a commencé à peu près au même âge.</p>
+    </div>
+  </section>
+
+  <!-- 12 ───────────────────────────────────────────────────── -->
+  <section class="slide close-slide" aria-label="Fin">
+    <div class="inner">
+      <p class="cat r" style="--d:.15s">DM0001</p>
+      <p class="cat-sub r" style="--d:.5s">Première sortie · Dæmien · Montréal</p>
+      <div class="pulse-line r" style="--d:.8s">
+        <span></span><i class="dot"></i><span></span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<p class="hint" id="hint">← → pour naviguer</p>
+
+<div class="chrome">
+  <div class="ctr"><b id="cur">01</b><span>/</span><span id="tot">12</span></div>
+  <div class="dots" id="dots" role="tablist" aria-label="Aller à la diapositive"></div>
+  <div class="nav">
+    <button id="prev" aria-label="Diapositive précédente">←</button>
+    <button id="next" aria-label="Diapositive suivante">→</button>
+    <button class="fs" id="fs" aria-label="Plein écran">Plein écran</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var n = slides.length, i = 0;
+  var prog = document.getElementById('prog');
+  var cur = document.getElementById('cur');
+  var dots = document.getElementById('dots');
+  var hint = document.getElementById('hint');
+  var prevB = document.getElementById('prev');
+  var nextB = document.getElementById('next');
+
+  document.getElementById('tot').textContent = String(n).padStart(2,'0');
+
+  slides.forEach(function(s, k){
+    var b = document.createElement('button');
+    b.setAttribute('role','tab');
+    b.setAttribute('aria-label','Diapositive ' + (k+1));
+    b.addEventListener('click', function(){ go(k); });
+    dots.appendChild(b);
+  });
+  var dotEls = Array.prototype.slice.call(dots.children);
+
+  function go(k, skipHash){
+    k = Math.max(0, Math.min(n-1, k));
+    // re-arm CSS animations on the incoming slide
+    if (k !== i) {
+      var incoming = slides[k];
+      incoming.querySelectorAll('.r').forEach(function(el){
+        el.style.animation = 'none';
+        void el.offsetWidth;
+        el.style.animation = '';
+      });
+    }
+    i = k;
+    slides.forEach(function(s, x){
+      s.classList.toggle('active', x === k);
+      s.setAttribute('aria-hidden', x === k ? 'false' : 'true');
+    });
+    dotEls.forEach(function(d, x){
+      d.classList.toggle('on', x === k);
+      d.setAttribute('aria-selected', x === k ? 'true' : 'false');
+    });
+    prog.style.width = (((k+1)/n)*100) + '%';
+    cur.textContent = String(k+1).padStart(2,'0');
+    prevB.disabled = k === 0;
+    nextB.disabled = k === n-1;
+    if (!skipHash) history.replaceState(null,'','#' + (k+1));
+    if (k > 0) hint.classList.add('gone');
+  }
+
+  prevB.addEventListener('click', function(){ go(i-1); });
+  nextB.addEventListener('click', function(){ go(i+1); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(i+1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(i-1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(n-1); }
+    else if (e.key === 'f' || e.key === 'F') { toggleFs(); }
+  });
+
+  // touch
+  var x0 = null, y0 = null;
+  document.addEventListener('touchstart', function(e){
+    x0 = e.changedTouches[0].clientX; y0 = e.changedTouches[0].clientY;
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    var dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) go(dx < 0 ? i+1 : i-1);
+    x0 = null; y0 = null;
+  }, {passive:true});
+
+  function toggleFs(){
+    if (!document.fullscreenElement) {
+      if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  }
+  document.getElementById('fs').addEventListener('click', toggleFs);
+
+  var start = parseInt((location.hash || '').replace('#',''), 10);
+  go(isNaN(start) ? 0 : start - 1, true);
+  setTimeout(function(){ hint.classList.add('gone'); }, 6500);
+})();
+</script>
+
+</body>
+</html>
