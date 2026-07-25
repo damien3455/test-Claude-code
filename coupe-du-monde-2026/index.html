@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Édition spéciale — Coupe du monde 2026</title>
+<meta name="description" content="Édition commémorative de la Coupe du monde 2026 : l'Espagne s'impose 1-0 face à l'Argentine au MetLife Stadium.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Barlow+Condensed:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2EDE4;
+  --paper-2:#E9E1D2;
+  --ink:#15120E;
+  --ink-soft:#5B5147;
+  --rule:#CBBFA9;
+  --rule-soft:#DDD4C2;
+  --rojo:#C10E29;
+  --gold:#9E7C28;
+  --display:"Bodoni Moda", "Didot", Georgia, serif;
+  --cond:"Barlow Condensed", "Haettenschweiler", Impact, sans-serif;
+  --body:"Newsreader", Georgia, "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#12100D;
+    --paper-2:#1B1814;
+    --ink:#EFE8DA;
+    --ink-soft:#A29683;
+    --rule:#3A342C;
+    --rule-soft:#2A251F;
+    --rojo:#F2455E;
+    --gold:#D6AC55;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#12100D;
+  --paper-2:#1B1814;
+  --ink:#EFE8DA;
+  --ink-soft:#A29683;
+  --rule:#3A342C;
+  --rule-soft:#2A251F;
+  --rojo:#F2455E;
+  --gold:#D6AC55;
+}
+:root[data-theme="light"]{
+  --paper:#F2EDE4;
+  --paper-2:#E9E1D2;
+  --ink:#15120E;
+  --ink-soft:#5B5147;
+  --rule:#CBBFA9;
+  --rule-soft:#DDD4C2;
+  --rojo:#C10E29;
+  --gold:#9E7C28;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.62;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* grain / paper texture ------------------------------------------------- */
+body::before{
+  content:"";
+  position:fixed;
+  inset:-50%;
+  z-index:9999;
+  pointer-events:none;
+  opacity:.35;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark){
+  body::before{mix-blend-mode:screen;opacity:.18}
+}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+
+/* rules ------------------------------------------------------------------ */
+.rule{border:0;border-top:1px solid var(--rule);margin:0}
+.rule-thick{border:0;border-top:3px solid var(--ink);margin:0}
+.rule-double{border:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);height:4px;margin:0}
+
+/* labels ----------------------------------------------------------------- */
+.label{
+  font-family:var(--cond);
+  text-transform:uppercase;
+  letter-spacing:.22em;
+  font-weight:600;
+  font-size:.72rem;
+  color:var(--ink-soft);
+}
+.label-rojo{color:var(--rojo)}
+
+/* MASTHEAD --------------------------------------------------------------- */
+.masthead{padding-top:18px}
+.masthead-meta{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:16px;flex-wrap:wrap;padding:9px 0;
+}
+.masthead-title{
+  font-family:var(--display);
+  font-weight:900;
+  font-size:clamp(2.6rem,10.5vw,8.5rem);
+  line-height:.86;
+  letter-spacing:-.02em;
+  text-align:center;
+  margin:.18em 0 .1em;
+  font-feature-settings:"kern" 1;
+}
+.masthead-sub{
+  display:flex;justify-content:center;gap:clamp(10px,3vw,34px);
+  flex-wrap:wrap;padding:10px 0 12px;text-align:center;
+}
+
+/* TICKER ----------------------------------------------------------------- */
+.ticker{
+  border-top:1px solid var(--ink);
+  border-bottom:1px solid var(--ink);
+  background:var(--paper-2);
+  overflow:hidden;
+  padding:7px 0;
+}
+.ticker-track{
+  display:flex;width:max-content;
+  animation:slide 46s linear infinite;
+}
+.ticker-track span{
+  font-family:var(--cond);
+  font-size:.85rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  padding:0 22px;
+  white-space:nowrap;
+  color:var(--ink-soft);
+}
+.ticker-track span b{color:var(--ink);font-weight:600}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){
+  .ticker-track{animation:none}
+}
+
+/* HERO ------------------------------------------------------------------- */
+.hero{padding-block:clamp(30px,6vw,64px) clamp(24px,4vw,44px)}
+.hero-kicker{
+  display:flex;align-items:center;gap:14px;margin-bottom:clamp(14px,2.4vw,26px);
+}
+.hero-kicker::after{content:"";flex:1;height:1px;background:var(--rule)}
+
+.hero-head{
+  font-family:var(--display);
+  font-weight:900;
+  font-size:clamp(3.1rem,13.5vw,11.5rem);
+  line-height:.82;
+  letter-spacing:-.035em;
+  margin:0;
+}
+.hero-head em{
+  font-style:italic;
+  font-weight:500;
+  color:var(--rojo);
+}
+.hero-deck{
+  font-size:clamp(1.05rem,2.1vw,1.42rem);
+  line-height:1.45;
+  max-width:33ch;
+  margin:clamp(20px,3vw,32px) 0 0;
+  color:var(--ink-soft);
+  font-style:italic;
+}
+
+/* SCOREBOARD ------------------------------------------------------------- */
+.score{
+  margin-top:clamp(28px,5vw,54px);
+  border-top:3px solid var(--ink);
+  border-bottom:1px solid var(--ink);
+  padding:clamp(16px,3vw,30px) 0;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:clamp(10px,3vw,34px);
+}
+.score-team{font-family:var(--cond);text-transform:uppercase;line-height:1}
+.score-team .nm{
+  display:block;
+  font-size:clamp(1.5rem,5vw,3.4rem);
+  font-weight:700;
+  letter-spacing:.01em;
+}
+.score-team .tag{
+  display:block;
+  font-size:.7rem;letter-spacing:.24em;font-weight:500;
+  color:var(--ink-soft);margin-top:7px;
+}
+.score-team.away{text-align:right}
+.score-team.champ .nm{color:var(--rojo)}
+.score-nums{
+  font-family:var(--display);
+  font-weight:900;
+  font-size:clamp(3.4rem,12vw,8.5rem);
+  line-height:.8;
+  white-space:nowrap;
+  letter-spacing:-.04em;
+  text-align:center;
+}
+.score-nums .dash{
+  color:var(--rule);
+  font-weight:400;
+  padding:0 .08em;
+}
+.score-note{
+  text-align:center;
+  font-family:var(--cond);
+  font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--ink-soft);margin-top:14px;
+}
+
+.goal-strip{
+  display:flex;flex-wrap:wrap;gap:8px 26px;
+  padding:16px 0;border-bottom:1px solid var(--rule);
+}
+.goal-strip .g{
+  font-family:var(--cond);font-size:.95rem;letter-spacing:.06em;
+  text-transform:uppercase;display:inline-flex;align-items:center;gap:10px;
+}
+.goal-strip .g b{color:var(--rojo);font-weight:600}
+.goal-strip .g.red b{color:var(--ink-soft)}
+.mk{display:inline-block;flex-shrink:0}
+.mk.ball{
+  width:10px;height:10px;border-radius:50%;
+  border:2px solid var(--ink);
+}
+.mk.card{
+  width:9px;height:13px;background:var(--rojo);border-radius:1px;
+}
+
+/* ARTICLE ---------------------------------------------------------------- */
+.report{
+  padding-block:clamp(40px,7vw,84px);
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);
+  gap:clamp(28px,5vw,68px);
+  align-items:start;
+}
+.report h2{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:clamp(1.9rem,4.4vw,3.3rem);
+  line-height:1.02;
+  letter-spacing:-.02em;
+  margin:.2em 0 .6em;
+}
+.report p{margin:0 0 1.15em}
+.report p:first-of-type::first-letter{
+  font-family:var(--display);
+  float:left;
+  font-size:4.6em;
+  line-height:.78;
+  font-weight:900;
+  padding:.06em .1em 0 0;
+  color:var(--rojo);
+}
+.pull{
+  font-family:var(--display);
+  font-style:italic;
+  font-size:clamp(1.25rem,2.6vw,1.85rem);
+  line-height:1.28;
+  border-left:3px solid var(--rojo);
+  padding-left:clamp(14px,2vw,24px);
+  margin:1.8em 0;
+  color:var(--ink);
+}
+
+.facts{
+  border-top:3px solid var(--ink);
+  padding-top:16px;
+  position:sticky;
+  top:22px;
+}
+.facts dl{margin:0}
+.facts .row{
+  display:flex;justify-content:space-between;gap:18px;
+  padding:11px 0;border-bottom:1px solid var(--rule-soft);
+}
+.facts dt{
+  font-family:var(--cond);text-transform:uppercase;
+  letter-spacing:.16em;font-size:.7rem;color:var(--ink-soft);
+  padding-top:3px;flex-shrink:0;
+}
+.facts dd{
+  margin:0;text-align:right;font-weight:500;
+  font-size:.97rem;line-height:1.35;
+}
+
+/* SECTION HEAD ----------------------------------------------------------- */
+.sec-head{
+  display:flex;align-items:baseline;gap:16px;
+  padding-bottom:12px;border-bottom:3px solid var(--ink);
+  margin-bottom:clamp(22px,3.5vw,38px);
+}
+.sec-head h2{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:clamp(1.6rem,3.6vw,2.7rem);
+  letter-spacing:-.02em;
+  margin:0;line-height:1;
+}
+.sec-head .n{
+  font-family:var(--display);
+  font-style:italic;font-weight:500;
+  font-size:clamp(1.15rem,2.3vw,1.7rem);
+  color:var(--rojo);line-height:1;flex-shrink:0;
+  letter-spacing:.03em;
+}
+
+/* ROAD / BRACKET --------------------------------------------------------- */
+.road{padding-block:clamp(30px,6vw,66px)}
+.matches{display:grid;gap:0}
+.match{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  gap:clamp(12px,3vw,32px);
+  align-items:center;
+  padding:clamp(16px,2.6vw,26px) 0;
+  border-bottom:1px solid var(--rule);
+  transition:padding-left .38s cubic-bezier(.2,.7,.2,1), background-color .38s ease;
+}
+.match:hover{padding-left:14px;background:var(--paper-2)}
+.match .stage{
+  font-family:var(--cond);text-transform:uppercase;letter-spacing:.2em;
+  font-size:.7rem;color:var(--ink-soft);width:clamp(74px,10vw,132px);
+}
+.match .fx{
+  font-family:var(--cond);
+  font-size:clamp(1.15rem,2.9vw,2rem);
+  text-transform:uppercase;font-weight:600;line-height:1.1;
+}
+.match .fx .sc{color:var(--rojo);padding:0 .35em;font-weight:700}
+.match .det{
+  font-size:.86rem;color:var(--ink-soft);text-align:right;
+  font-style:italic;max-width:30ch;line-height:1.4;
+}
+
+/* NUMBERS ---------------------------------------------------------------- */
+.numbers{padding-block:clamp(30px,6vw,66px)}
+.num-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(168px,1fr));
+  border-top:1px solid var(--rule);
+}
+.num{
+  padding:clamp(20px,3vw,32px) clamp(14px,2vw,24px);
+  border-bottom:1px solid var(--rule);
+  border-right:1px solid var(--rule);
+}
+.num:last-child{border-right:0}
+.num .v{
+  font-family:var(--display);
+  font-weight:900;
+  font-size:clamp(2.6rem,6.5vw,4.6rem);
+  line-height:.86;letter-spacing:-.04em;
+  display:block;
+}
+.num .k{
+  font-family:var(--cond);text-transform:uppercase;
+  letter-spacing:.19em;font-size:.71rem;color:var(--ink-soft);
+  margin-top:12px;display:block;
+}
+
+/* AWARDS ----------------------------------------------------------------- */
+.awards{padding-block:clamp(30px,6vw,66px)}
+.aw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:0}
+.aw{
+  padding:clamp(22px,3vw,34px) clamp(16px,2.2vw,28px);
+  border-top:3px solid var(--ink);
+  border-right:1px solid var(--rule);
+  position:relative;
+  overflow:hidden;
+}
+.aw:last-child{border-right:0}
+.aw::after{
+  content:"";position:absolute;left:0;bottom:0;height:3px;width:0;
+  background:var(--gold);transition:width .5s cubic-bezier(.2,.7,.2,1);
+}
+.aw:hover::after{width:100%}
+.aw .trophy{
+  font-family:var(--cond);text-transform:uppercase;letter-spacing:.2em;
+  font-size:.7rem;color:var(--gold);font-weight:600;
+}
+.aw .who{
+  font-family:var(--display);font-weight:800;
+  font-size:clamp(1.5rem,3.2vw,2.1rem);
+  line-height:1.02;letter-spacing:-.02em;margin:14px 0 8px;
+}
+.aw .meta{font-size:.9rem;color:var(--ink-soft);font-style:italic;line-height:1.4}
+
+/* HOSTS ------------------------------------------------------------------ */
+.hosts{padding-block:clamp(30px,6vw,60px)}
+.host-line{
+  font-family:var(--display);
+  font-weight:400;font-style:italic;
+  font-size:clamp(1.3rem,4.2vw,2.8rem);
+  line-height:1.28;letter-spacing:-.015em;
+  max-width:26ch;
+}
+.host-line b{font-style:normal;font-weight:900;color:var(--rojo)}
+
+/* FOOTER ----------------------------------------------------------------- */
+.foot{
+  border-top:3px solid var(--ink);
+  margin-top:clamp(34px,6vw,72px);
+  padding:clamp(24px,4vw,46px) 0 clamp(34px,6vw,64px);
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:clamp(20px,4vw,44px);
+}
+.foot h3{
+  font-family:var(--cond);text-transform:uppercase;letter-spacing:.2em;
+  font-size:.72rem;color:var(--ink-soft);font-weight:600;margin:0 0 12px;
+}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot li{padding:4px 0;font-size:.9rem}
+.foot a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+.foot a:hover{color:var(--rojo);border-bottom-color:var(--rojo)}
+.colophon{font-size:.86rem;color:var(--ink-soft);font-style:italic;line-height:1.55}
+
+/* theme toggle ----------------------------------------------------------- */
+.toggle{
+  background:transparent;border:1px solid var(--rule);color:var(--ink-soft);
+  font-family:var(--cond);text-transform:uppercase;letter-spacing:.18em;
+  font-size:.66rem;padding:6px 13px;cursor:pointer;
+  transition:border-color .25s,color .25s;
+}
+.toggle:hover{border-color:var(--ink);color:var(--ink)}
+
+/* reveals ---------------------------------------------------------------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+.load{opacity:0;animation:up .95s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.d1{animation-delay:.06s}.d2{animation-delay:.16s}.d3{animation-delay:.28s}
+.d4{animation-delay:.42s}.d5{animation-delay:.56s}
+
+@media (prefers-reduced-motion: reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .load{animation:none;opacity:1}
+  .match{transition:none}
+}
+
+/* responsive ------------------------------------------------------------- */
+@media (max-width:860px){
+  .report{grid-template-columns:1fr}
+  .facts{position:static}
+  .match{grid-template-columns:1fr;gap:8px}
+  .match .stage{width:auto}
+  .match .det{text-align:left;max-width:none}
+  .num{border-right:0}
+  .aw{border-right:0}
+}
+@media (max-width:560px){
+  .score{grid-template-columns:1fr;text-align:center;gap:6px}
+  .score-team.away{text-align:center}
+  .masthead-meta{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap masthead">
+  <hr class="rule-thick">
+  <div class="masthead-meta">
+    <span class="label">N° 23 — Édition commémorative</span>
+    <span class="label label-rojo">Dimanche 19 juillet 2026</span>
+    <button class="toggle" id="themeBtn" type="button">Édition du soir</button>
+  </div>
+  <hr class="rule">
+  <h1 class="masthead-title load d1">Le&nbsp;Mondial</h1>
+  <hr class="rule">
+  <div class="masthead-sub load d2">
+    <span class="label">Canada</span>
+    <span class="label">·</span>
+    <span class="label">Mexique</span>
+    <span class="label">·</span>
+    <span class="label">États-Unis</span>
+    <span class="label">·</span>
+    <span class="label">11 juin — 19 juillet</span>
+  </div>
+</div>
+
+<div class="ticker load d2">
+  <div class="ticker-track">
+    <span><b>FINALE</b> Espagne 1–0 Argentine (a.p.)</span>
+    <span><b>3<sup>e</sup> PLACE</b> Angleterre 6–4 France</span>
+    <span><b>DEMI</b> Espagne 2–0 France</span>
+    <span><b>DEMI</b> Argentine 2–1 Angleterre</span>
+    <span><b>SOULIER D'OR</b> Kylian Mbappé — 10 buts</span>
+    <span><b>BALLON D'OR</b> Rodri</span>
+    <span><b>48</b> équipes · <b>104</b> matchs · <b>16</b> villes</span>
+    <span><b>FINALE</b> Espagne 1–0 Argentine (a.p.)</span>
+    <span><b>3<sup>e</sup> PLACE</b> Angleterre 6–4 France</span>
+    <span><b>DEMI</b> Espagne 2–0 France</span>
+    <span><b>DEMI</b> Argentine 2–1 Angleterre</span>
+    <span><b>SOULIER D'OR</b> Kylian Mbappé — 10 buts</span>
+    <span><b>BALLON D'OR</b> Rodri</span>
+    <span><b>48</b> équipes · <b>104</b> matchs · <b>16</b> villes</span>
+  </div>
+</div>
+
+<main>
+<section class="wrap hero">
+  <div class="hero-kicker load d3"><span class="label label-rojo">MetLife Stadium — East Rutherford, New Jersey</span></div>
+  <h2 class="hero-head load d3">La Roja<br><em>seize ans</em><br>plus tard.</h2>
+  <p class="hero-deck load d4">Il aura fallu cent six minutes, un ballon de Nico Williams et le pied droit de Ferran Torres pour que l'Espagne soulève sa deuxième Coupe du monde.</p>
+
+  <div class="score load d5">
+    <div class="score-team champ">
+      <span class="nm">Espagne</span>
+      <span class="tag">Championne du monde</span>
+    </div>
+    <div class="score-nums">1<span class="dash">–</span>0</div>
+    <div class="score-team away">
+      <span class="nm">Argentine</span>
+      <span class="tag">Finaliste</span>
+    </div>
+  </div>
+  <p class="score-note load d5">Après prolongation · 19 juillet 2026</p>
+
+  <div class="goal-strip rv">
+    <span class="g"><i class="mk ball"></i><b>106′</b> Ferran Torres <em>(passe : Nico Williams)</em></span>
+    <span class="g red"><i class="mk card"></i><b>Expulsion</b> Enzo Fernández, Argentine</span>
+  </div>
+</section>
+
+<section class="wrap report">
+  <article class="rv">
+    <span class="label label-rojo">Le récit</span>
+    <h2>Une finale d'usure, gagnée au bout de la nuit</h2>
+    <p>Pendant cent cinq minutes, cette finale a ressemblé à un siège. L'Espagne a tenu le ballon, tourné, retourné, cherché la faille sur les côtés, et s'est heurtée à une Argentine repliée, disciplinée, et à un gardien en état de grâce.</p>
+    <p>Emiliano Martínez a repoussé onze tirs. Onze. Chacun d'eux a prolongé l'espoir d'une sélection réduite à dix après l'expulsion d'Enzo Fernández, contrainte de défendre son camp avec un homme de moins et des jambes qui se dérobaient.</p>
+    <div class="pull">« Le titre s'est joué sur un ballon poussé dans le dos de la défense, à la 106<sup>e</sup> minute. »</div>
+    <p>Puis Nico Williams a trouvé l'intervalle. Ferran Torres a surgi, et le MetLife Stadium a basculé. Un but, un seul — mais celui qui referme un cycle ouvert en 2010, quand l'Espagne d'Iniesta soulevait son premier trophée mondial.</p>
+    <p>Sur le banc, la génération de Lionel Messi rendait les armes. À trente-neuf ans, l'Argentin quitte le tournoi avec le Ballon d'argent et deux buts de retard sur le meilleur buteur de la compétition.</p>
+  </article>
+
+  <aside class="facts rv">
+    <span class="label">La feuille de match</span>
+    <dl>
+      <div class="row"><dt>Score</dt><dd>Espagne 1 – 0 Argentine <em>(a.p.)</em></dd></div>
+      <div class="row"><dt>Buteur</dt><dd>Ferran Torres, 106<sup>e</sup></dd></div>
+      <div class="row"><dt>Passe décisive</dt><dd>Nico Williams</dd></div>
+      <div class="row"><dt>Expulsion</dt><dd>Enzo Fernández (ARG)</dd></div>
+      <div class="row"><dt>Arrêts</dt><dd>Emiliano Martínez — 11</dd></div>
+      <div class="row"><dt>Stade</dt><dd>MetLife Stadium<br>East Rutherford, N.J.</dd></div>
+      <div class="row"><dt>Date</dt><dd>19 juillet 2026</dd></div>
+      <div class="row"><dt>Titre</dt><dd>2<sup>e</sup> pour l'Espagne<br><em>après 2010</em></dd></div>
+    </dl>
+  </aside>
+</section>
+
+<hr class="rule">
+
+<section class="wrap road">
+  <div class="sec-head rv">
+    <span class="n">II</span>
+    <h2>La route vers le trophée</h2>
+  </div>
+  <div class="matches">
+    <div class="match rv">
+      <span class="stage">Demi-finale</span>
+      <span class="fx">Espagne <span class="sc">2–0</span> France</span>
+      <span class="det">Oyarzabal (22<sup>e</sup>, s.p.), Pedro Porro (58<sup>e</sup>)</span>
+    </div>
+    <div class="match rv">
+      <span class="stage">Demi-finale</span>
+      <span class="fx">Argentine <span class="sc">2–1</span> Angleterre</span>
+      <span class="det">Enzo Fernández (85<sup>e</sup>), Lautaro Martínez (90+2) ; Gordon (55<sup>e</sup>)</span>
+    </div>
+    <div class="match rv">
+      <span class="stage">3<sup>e</sup> place</span>
+      <span class="fx">Angleterre <span class="sc">6–4</span> France</span>
+      <span class="det">Dix buts à Miami, doublé de Mbappé côté français</span>
+    </div>
+    <div class="match rv">
+      <span class="stage">Finale</span>
+      <span class="fx">Espagne <span class="sc">1–0</span> Argentine</span>
+      <span class="det">Ferran Torres (106<sup>e</sup>), après prolongation</span>
+    </div>
+  </div>
+</section>
+
+<section class="wrap numbers">
+  <div class="sec-head rv">
+    <span class="n">III</span>
+    <h2>Le tournoi en chiffres</h2>
+  </div>
+  <div class="num-grid">
+    <div class="num rv"><span class="v">48</span><span class="k">Équipes engagées</span></div>
+    <div class="num rv"><span class="v">104</span><span class="k">Matchs disputés</span></div>
+    <div class="num rv"><span class="v">3</span><span class="k">Pays hôtes</span></div>
+    <div class="num rv"><span class="v">16</span><span class="k">Villes organisatrices</span></div>
+    <div class="num rv"><span class="v">39</span><span class="k">Jours de compétition</span></div>
+  </div>
+</section>
+
+<section class="wrap awards">
+  <div class="sec-head rv">
+    <span class="n">IV</span>
+    <h2>Les distinctions</h2>
+  </div>
+  <div class="aw-grid">
+    <div class="aw rv">
+      <span class="trophy">Ballon d'or</span>
+      <p class="who">Rodri</p>
+      <p class="meta">Meilleur joueur du tournoi. Le métronome de la Roja.</p>
+    </div>
+    <div class="aw rv">
+      <span class="trophy">Soulier d'or</span>
+      <p class="who">Kylian Mbappé</p>
+      <p class="meta">10 buts. Premier joueur à conserver la distinction, après 2022.</p>
+    </div>
+    <div class="aw rv">
+      <span class="trophy">Ballon d'argent</span>
+      <p class="who">Lionel Messi</p>
+      <p class="meta">Deux buts derrière Mbappé, muet lors de la finale.</p>
+    </div>
+    <div class="aw rv">
+      <span class="trophy">Ballon de bronze</span>
+      <p class="who">Kylian Mbappé</p>
+      <p class="meta">Troisième au classement du meilleur joueur.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap hosts">
+  <hr class="rule-double">
+  <p class="host-line rv" style="margin-top:clamp(24px,4vw,44px)">
+    Premier Mondial à <b>48 équipes</b>, premier réparti sur <b>trois pays</b> : ouvert à l'Estadio Azteca de Mexico, refermé au MetLife Stadium du New Jersey.
+  </p>
+</section>
+
+</main>
+
+<div class="wrap">
+  <footer class="foot">
+    <div>
+      <h3>Sources</h3>
+      <ul>
+        <li><a href="https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/final">FIFA — Finale 2026</a></li>
+        <li><a href="https://www.cbsnews.com/news/2026-fifa-world-cup-final-spain-argentina-sunday/">CBS News</a></li>
+        <li><a href="https://www.espn.com/soccer/match/_/gameId/760517/argentina-spain">ESPN — Espagne 1-0 Argentine</a></li>
+        <li><a href="https://www.skysports.com/football/news/11095/13564837/world-cup-2026-golden-boot-race-kylian-mbappe-beats-lionel-messi-to-become-top-goalscorer">Sky Sports — Soulier d'or</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Dans ce numéro</h3>
+      <ul>
+        <li>I — La finale</li>
+        <li>II — La route vers le trophée</li>
+        <li>III — Le tournoi en chiffres</li>
+        <li>IV — Les distinctions</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Colophon</h3>
+      <p class="colophon">Composé en Bodoni Moda, Newsreader et Barlow Condensed. Page statique, sans dépendance ni script tiers.</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // scroll reveals
+  var els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: .12, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function(el, i){
+      el.style.transitionDelay = (Math.min(i % 5, 4) * 70) + 'ms';
+      io.observe(el);
+    });
+  }
+
+  // theme toggle — "édition du jour" / "édition du soir"
+  var btn = document.getElementById('themeBtn');
+  var root = document.documentElement;
+  function current(){
+    return root.dataset.theme ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  }
+  function paint(){
+    btn.textContent = current() === 'dark' ? 'Édition du jour' : 'Édition du soir';
+  }
+  btn.addEventListener('click', function(){
+    root.dataset.theme = current() === 'dark' ? 'light' : 'dark';
+    paint();
+  });
+  paint();
+})();
+</script>
+
+</body>
+</html>
