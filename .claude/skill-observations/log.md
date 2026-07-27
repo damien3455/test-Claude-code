@@ -45,3 +45,38 @@ repo's. When an installer fails on a download, the fallback is to build the
 artifact locally from the already-cloned source rather than to abandon the
 install or work around the network policy. Verify an install by executing
 it, not by listing the files it wrote.
+
+### Observation 2: Bulk skill packs need an inactive staging tier, not a bulk install
+
+**Status:** OPEN
+**Date:** 2026-07-27
+**Session context:** Third install request in one session — a 71-skill pack uploaded as a zip, following two single-skill repo installs.
+**Skill:** New skill candidate: install-agent-tooling
+**Type:** open-source
+**Phase/Area:** Install scope and activation
+
+**Issue:** "Install this" is ambiguous once the artifact is a bulk pack
+rather than one skill. Installing all 71 where the harness auto-loads them
+would have degraded trigger precision for every skill already present — the
+pack's own notes warn to keep only 5-6 active because similar descriptions
+stop discriminating. Not installing them would have failed the request. The
+resolution was a third option neither the request nor the pack described: a
+staging tier the harness does not scan (`.claude/skills-library/`), plus a
+promotion script and a generated index. A scope question was raised but went
+unanswered, so the recommended default was applied and reported.
+
+**Suggested improvement:** Give the install-agent-tooling candidate an
+explicit scope phase that separates ACQUIRING an artifact from ACTIVATING
+it, and treats a bulk pack as the default-staged case. Concretely: count the
+skills; if more than a handful, stage them where the harness does not scan,
+generate an index from the frontmatter descriptions, and ship a one-command
+promote/demote helper. Check for overlap against already-active skills before
+activating anything. When a scope question goes unanswered, apply the option
+already labelled as recommended and state that plainly rather than stalling.
+
+**Principle:** Installation and activation are separate decisions, and
+bundling them is what makes bulk installs harmful. For any capability the
+agent selects from by description — skills, tools, subagents — every added
+entry taxes discrimination across the whole set, so the safe default for a
+bulk artifact is: acquire everything, activate almost nothing, and make
+promotion cheap enough that the user is not paying for the caution.
